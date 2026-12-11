@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Name the Supercar</title>
+<meta name="claude:search" content="لعبة تخمين للسيارات الخارقة والرياضية بالعربية والإنجليزية: تظهر صورة حقيقية للسيارة ويختار اللاعب الإجابة من أربعة خيارات خلال عشر ثوانٍ. أوضاع لتخمين الاسم أو المحرك أو عدد السلندرات أو تحدٍّ مختلط، مع لوحة صدارة ومشاركة النتيجة وألوان خلفية قابلة للتخصيص. Supercar photo quiz game.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Oxanium:wght@500;700&display=swap">
+<style>
+/* Layout: sticky header (brand · gauges · settings) + two tabs; screens: challenges list, leaderboard, game bay (photo | question), result.
+   Colors are derived at runtime from the background the player picks in Settings. */
+:root{
+  --bg:#131518; --panel:#1a1d21; --panel-2:#20242a; --line:#2c3138;
+  --fg:#dfe2e6; --muted:#868d96; --bar:rgba(19,21,24,.92);
+  --accent:#aab3be; --accent-soft:rgba(170,179,190,.12); --on-accent:#15171a;
+  --ok:#6fae86; --ok-soft:rgba(111,174,134,.18);
+  --bad:#c47474; --bad-soft:rgba(196,116,116,.18);
+  --f-display:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --f-body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
+  --f-num:"Oxanium","IBM Plex Sans Arabic",ui-monospace,monospace;
+  --r:14px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--fg)}
+body{margin:0;font-family:var(--f-body);font-size:16px;line-height:1.6;min-height:100%;transition:background .3s}
+html[lang="en"] body{--f-display:"Oxanium","Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* header */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bar);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .row1{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:38px;height:38px;flex:none}
+.brand h1{margin:0;font-family:var(--f-num);font-size:1.05rem;letter-spacing:.04em;line-height:1.1}
+.brand small{display:block;font-family:var(--f-display);color:var(--muted);font-size:.8rem;font-weight:500}
+.right{display:flex;gap:8px;margin-inline-start:auto;flex-wrap:wrap;align-items:center}
+.gauge{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 12px;min-width:72px;text-align:center}
+.gauge b{display:block;font-family:var(--f-num);font-size:1.15rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.gauge span{font-size:.7rem;color:var(--muted)}
+.gauge.bump b{animation:bump .45s ease}
+@keyframes bump{40%{transform:scale(1.25)}}
+.icon-btn{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--accent)}
+.icon-btn svg{width:20px;height:20px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:520px;padding-bottom:12px}
+.tab{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;font-size:.95rem;font-weight:700;color:var(--muted);transition:.2s}
+.tab:hover{color:var(--fg)}
+.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* challenges */
+.start{padding-block:36px 56px}
+.start-hero{display:grid;gap:10px;max-width:660px;margin-bottom:26px}
+.eyebrow{font-family:var(--f-num);color:var(--muted);letter-spacing:.18em;font-size:.75rem}
+.start h2{font-family:var(--f-display);font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:0;text-wrap:balance}
+.start p{margin:0;color:var(--muted);max-width:60ch}
+.mode-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:720px}
+.mode-card{text-align:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;align-items:center;gap:16px;transition:border-color .2s,background .2s}
+.mode-card:hover{border-color:var(--accent);background:var(--panel-2)}
+.mode-card .ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-family:var(--f-num);background:var(--panel-2);border:1px solid var(--line)}
+.mode-card .txt{flex:1;min-width:0;display:grid;gap:2px}
+.mode-card h3{margin:0;font-family:var(--f-display);font-size:1.15rem}
+.mode-card p{font-size:.88rem;color:var(--muted);margin:0}
+.mode-card .pb{flex:none;font-family:var(--f-num);font-size:.75rem;color:var(--muted);text-align:center;line-height:1.2}
+.mode-card .pb b{display:block;color:var(--fg);font-size:1rem}
+.mode-card .go{flex:none;font-size:1.3rem;color:var(--muted)}
+.rules{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.85rem}
+.rules span::before{content:"◆ ";color:var(--accent)}
+
+/* leaderboard */
+.board{padding-block:32px 56px;display:grid;gap:28px}
+.sec{display:grid;gap:14px}
+.sec h2{margin:0;font-family:var(--f-display);font-size:clamp(1.5rem,4vw,2rem)}
+.sec .sub{margin:-8px 0 0;color:var(--muted);font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.tile span{display:block;font-size:.78rem;color:var(--muted)}
+.tile b{display:block;font-family:var(--f-num);font-size:1.8rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.row.g{grid-template-columns:36px minmax(0,1fr) auto auto}
+.row.head{background:transparent;border:0;padding-block:0;font-size:.75rem;color:var(--muted)}
+.row b{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .n{font-family:var(--f-num);font-variant-numeric:tabular-nums;text-align:center;min-width:52px}
+.row.head .n{font-family:var(--f-body)}
+.row .rk{font-family:var(--f-num);color:var(--muted);text-align:center}
+.row.top1 .rk{color:#d8b45a}.row.top2 .rk{color:#c3c8cf}.row.top3 .rk{color:#c08a5a}
+.row.me{border-color:var(--accent)}
+.empty{color:var(--muted);font-size:.9rem;background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:16px}
+
+/* game */
+.game{padding-block:22px 48px}
+.bay{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.bay{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.stage-top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted);gap:10px}
+.qcount{font-family:var(--f-num);color:var(--fg);font-variant-numeric:tabular-nums}
+.timer{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-weight:700;color:var(--fg);display:flex;align-items:center;gap:6px}
+.timer.low{color:var(--bad)}
+.progress{height:3px;background:var(--line)}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+.photo{position:relative;aspect-ratio:16/10;max-width:100%;background:#0a0c10;overflow:hidden}
+.photo .bgimg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(22px) brightness(.45)}
+.photo .fg{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.photo.enter .fg{animation:reveal .45s ease}
+@keyframes reveal{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+.timebar{height:4px;background:var(--line)}
+.timebar i{display:block;height:100%;width:100%;background:var(--ok);transform-origin:left center}
+[dir="rtl"] .timebar i{transform-origin:right center}
+.timebar.low i{background:var(--bad)}
+.loader{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;color:#aab0b8;font-size:.9rem;text-align:center;padding:16px}
+.spin{width:40px;height:40px;border-radius:50%;border:3px solid #2c3138;border-top-color:#aab3be;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.qpanel{display:grid;gap:14px;min-width:0}
+.qtype{font-size:.78rem;font-weight:700;color:var(--fg);background:var(--accent-soft);border-radius:999px;padding:4px 12px;width:max-content}
+.question{font-family:var(--f-display);font-size:clamp(1.35rem,3vw,1.75rem);line-height:1.35;margin:0;text-wrap:balance}
+.options{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:62px;font-size:1rem;font-weight:600;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover:not(:disabled){border-color:var(--muted);background:var(--panel-2)}
+.opt:active:not(:disabled){transform:scale(.985)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-family:var(--f-num);font-size:.85rem;background:var(--panel-2);border:1px solid var(--line);color:var(--muted)}
+.opt .t{min-width:0;flex:1;display:grid}
+.opt .t small{font-weight:500;color:var(--muted);font-size:.8rem}
+.opt .mark{flex:none;font-weight:700;font-size:1.1rem}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.correct .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);animation:shake .35s}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.dim{opacity:.45}
+@keyframes shake{25%{transform:translateX(5px)}50%{transform:translateX(-5px)}75%{transform:translateX(3px)}}
+.options.waiting .opt{opacity:.35;pointer-events:none}
+.flash{font-weight:700;min-height:1.6em}
+.flash.ok{color:var(--ok)}.flash.bad{color:var(--bad)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 18px;font-weight:700;font-size:.95rem;transition:.15s;text-decoration:none;color:var(--fg);text-align:center}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);flex:1;min-width:160px}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.hint{font-size:.78rem;color:var(--muted)}
+
+/* results */
+.result{padding-block:40px 56px;display:grid;place-items:center}
+.result-card{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px 22px;text-align:center;display:grid;gap:14px}
+.result-card h2{margin:0;font-family:var(--f-display);font-size:1.6rem}
+.big{font-family:var(--f-num);font-size:3.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.rstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rstats div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+.rstats b{display:block;font-family:var(--f-num);font-size:1.3rem}
+.rstats span{font-size:.72rem;color:var(--muted)}
+.newbest{color:var(--ok);font-weight:700}
+.submit{display:grid;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:start}
+.submit .line{display:flex;gap:8px}
+.submit input{flex:1;min-width:0}
+.input{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.status{font-size:.85rem;color:var(--muted)}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+
+/* settings */
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.sheet{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:18px}
+.sheet h3{margin:0;font-family:var(--f-display);font-size:1.3rem}
+.field{display:grid;gap:8px}
+.field > label{font-size:.85rem;color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:10px;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sw{border:2px solid var(--line);border-radius:12px;padding:0;overflow:hidden;background:none;display:grid}
+.sw i{display:block;height:38px}
+.sw span{font-size:.7rem;padding:4px 2px;color:var(--muted);background:var(--panel-2)}
+.sw[aria-pressed="true"]{border-color:var(--fg)}
+.sw.custom{position:relative}
+.sw.custom i{background:conic-gradient(#e44,#ec4,#4c6,#4ce,#46e,#c4e,#e44)}
+.sw.custom input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;z-index:30}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<header class="topbar">
+  <div class="wrap row1">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" style="stroke:var(--line)" stroke-width="3"/>
+        <path d="M6 26 A16 16 0 0 1 34 14" fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 20 L30 10" style="stroke:var(--fg)" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="3" style="fill:var(--fg)"/>
+      </svg>
+      <div>
+        <h1 class="ltr">NAME THE SUPERCAR</h1>
+        <small data-t="sub"></small>
+      </div>
+    </div>
+    <div class="right">
+      <div class="gauge" id="g-score" hidden><b id="score">0</b><span data-t="score"></span></div>
+      <div class="gauge" id="g-streak" hidden><b id="streak">0</b><span data-t="streak"></span></div>
+      <button class="icon-btn" id="open-settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="tabs" id="tabs">
+      <button class="tab" data-tab="play" data-t="tabPlay" aria-pressed="true"></button>
+      <button class="tab" data-tab="board" data-t="tabBoard" aria-pressed="false"></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="start wrap" id="screen-start">
+    <div class="start-hero">
+      <div class="eyebrow ltr">10 QUESTIONS · 10 SECONDS · REAL PHOTOS</div>
+      <h2 data-t="heroH"></h2>
+      <p data-t="heroP"></p>
+    </div>
+    <div class="mode-grid" id="mode-cards"></div>
+    <div class="rules" id="rules"></div>
+  </section>
+
+  <section class="board wrap" id="screen-board" hidden>
+    <div class="sec" id="global-sec">
+      <h2 data-t="globalH"></h2>
+      <p class="sub" data-t="globalP"></p>
+      <div class="chips" id="g-chips"></div>
+      <div class="rows" id="g-rows"></div>
+    </div>
+    <div class="sec">
+      <h2 data-t="myH"></h2>
+      <p class="sub" data-t="myP"></p>
+      <div class="tiles" id="tiles"></div>
+      <div class="rows" id="board-rows"></div>
+    </div>
+  </section>
+
+  <section class="game wrap" id="screen-game" hidden>
+    <div class="bay">
+      <div class="stage">
+        <div class="stage-top">
+          <span class="qcount" id="qcount">1 / 10</span>
+          <span class="timer" id="timer"></span>
+        </div>
+        <div class="progress"><i id="bar"></i></div>
+        <div class="photo" id="photo"></div>
+        <div class="timebar" id="timebar"><i id="tbar"></i></div>
+      </div>
+      <div class="qpanel">
+        <span class="qtype" id="qtype"></span>
+        <h2 class="question" id="question"></h2>
+        <div class="options" id="options"></div>
+        <div class="flash" id="flash" aria-live="polite"></div>
+        <div class="actions">
+          <button class="btn" id="restart" data-t="restart"></button>
+          <button class="btn" id="home" data-t="home"></button>
+        </div>
+        <div class="hint" data-t="keys"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="result wrap" id="screen-result" hidden>
+    <div class="result-card">
+      <div class="eyebrow ltr">CHEQUERED FLAG</div>
+      <h2 id="r-title"></h2>
+      <div class="big" id="r-score">0</div>
+      <div id="r-best"></div>
+      <div class="rstats">
+        <div><b id="r-correct">0</b><span data-t="correctN"></span></div>
+        <div><b id="r-maxstreak">0</b><span data-t="maxStreak"></span></div>
+        <div><b id="r-acc">0%</b><span data-t="acc"></span></div>
+      </div>
+      <div class="submit" id="r-submit" hidden></div>
+      <div class="actions">
+        <button class="btn primary" id="r-share" data-t="share"></button>
+        <a class="btn" id="r-wa" target="_blank" rel="noopener" data-t="shareWa"></a>
+      </div>
+      <div class="actions">
+        <button class="btn" id="r-again" data-t="again" style="flex:1"></button>
+        <button class="btn" id="r-home" data-t="home" style="flex:1"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="overlay" id="settings" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="set-title">
+    <h3 id="set-title" data-t="settings"></h3>
+    <div class="field">
+      <label data-t="lang"></label>
+      <div class="seg">
+        <button id="lang-ar" data-lang="ar">العربية</button>
+        <button id="lang-en" data-lang="en">English</button>
+      </div>
+    </div>
+    <div class="field">
+      <label data-t="theme"></label>
+      <div class="swatches" id="swatches"></div>
+    </div>
+    <div class="field">
+      <label for="player-name" data-t="playerName"></label>
+      <input class="input" id="player-name" maxlength="20" autocomplete="nickname">
+    </div>
+    <div class="field">
+      <label data-t="data"></label>
+      <button class="btn danger" id="reset-best" data-t="resetBest"></button>
+    </div>
+    <button class="btn primary" id="close-settings" data-t="close"></button>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ===== GLOBAL LEADERBOARD (Supabase) =====
+   Paste your Supabase project URL and anon (public) key here to turn on the worldwide leaderboard.
+   Leave empty to keep the leaderboard on this device only. */
+const SUPABASE_URL = "https://uviccquzcyvobhxoisyp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_nWjHNGIDC78EBqE_SWPPUQ_m6Cggc_k";
+const GLOBAL_ON = !!(SUPABASE_URL && SUPABASE_KEY);
+
+/* ===== CARS =====
+   [id, English Wikipedia article (lead photo), name, Arabic name, cylinders, engine (AR), engine (EN)]
+   The same English engine text must always carry the same Arabic text. */
+const RAW = [
+ ["sf90","Ferrari_SF90_Stradale","Ferrari SF90 Stradale","فيراري SF90 سترادالي",8,"V8 تيربو مزدوج 4.0 لتر + 3 محركات كهربائية","4.0L twin-turbo V8 + 3 electric motors"],
+ ["812","Ferrari_812_Superfast","Ferrari 812 Superfast","فيراري 812 سوبرفاست",12,"V12 بسحب طبيعي 6.5 لتر","6.5L naturally aspirated V12"],
+ ["f40","Ferrari_F40","Ferrari F40","فيراري F40",8,"V8 تيربو مزدوج 2.9 لتر","2.9L twin-turbo V8"],
+ ["296","Ferrari_296","Ferrari 296 GTB","فيراري 296 GTB",6,"V6 تيربو مزدوج 3.0 لتر + محرك كهربائي","3.0L twin-turbo V6 + electric motor"],
+ ["laferrari","LaFerrari","LaFerrari","لافيراري",12,"V12 بسحب طبيعي 6.3 لتر + محرك كهربائي","6.3L naturally aspirated V12 + electric motor"],
+ ["enzo","Enzo_Ferrari_(automobile)","Ferrari Enzo","فيراري إنزو",12,"V12 بسحب طبيعي 6.0 لتر","6.0L naturally aspirated V12"],
+ ["458","Ferrari_458","Ferrari 458 Italia","فيراري 458 إيطاليا",8,"V8 بسحب طبيعي 4.5 لتر","4.5L naturally aspirated V8"],
+ ["488","Ferrari_488","Ferrari 488 GTB","فيراري 488 GTB",8,"V8 تيربو مزدوج 3.9 لتر","3.9L twin-turbo V8"],
+ ["f8","Ferrari_F8_Tributo","Ferrari F8 Tributo","فيراري F8 تريبيوتو",8,"V8 تيربو مزدوج 3.9 لتر","3.9L twin-turbo V8"],
+ ["roma","Ferrari_Roma","Ferrari Roma","فيراري روما",8,"V8 تيربو مزدوج 3.9 لتر","3.9L twin-turbo V8"],
+ ["purosangue","Ferrari_Purosangue","Ferrari Purosangue","فيراري بوروسانغوي",12,"V12 بسحب طبيعي 6.5 لتر","6.5L naturally aspirated V12"],
+ ["testarossa","Ferrari_Testarossa","Ferrari Testarossa","فيراري تيستاروسا",12,"12 سلندر متقابلة (Flat-12) بسحب طبيعي 4.9 لتر","4.9L naturally aspirated flat-12"],
+ ["aventador","Lamborghini_Aventador","Lamborghini Aventador","لامبورغيني أفينتادور",12,"V12 بسحب طبيعي 6.5 لتر","6.5L naturally aspirated V12"],
+ ["huracan","Lamborghini_Huracán","Lamborghini Huracán","لامبورغيني هوراكان",10,"V10 بسحب طبيعي 5.2 لتر","5.2L naturally aspirated V10"],
+ ["revuelto","Lamborghini_Revuelto","Lamborghini Revuelto","لامبورغيني ريفويلتو",12,"V12 بسحب طبيعي 6.5 لتر + 3 محركات كهربائية","6.5L naturally aspirated V12 + 3 electric motors"],
+ ["countach","Lamborghini_Countach","Lamborghini Countach","لامبورغيني كونتاش",12,"V12 بسحب طبيعي (3.9–5.2 لتر)","Naturally aspirated V12 (3.9–5.2L)"],
+ ["miura","Lamborghini_Miura","Lamborghini Miura","لامبورغيني ميورا",12,"V12 عرضي بسحب طبيعي 3.9 لتر","3.9L transverse naturally aspirated V12"],
+ ["murcielago","Lamborghini_Murciélago","Lamborghini Murciélago","لامبورغيني مورسيلاغو",12,"V12 بسحب طبيعي (6.2–6.5 لتر)","Naturally aspirated V12 (6.2–6.5L)"],
+ ["diablo","Lamborghini_Diablo","Lamborghini Diablo","لامبورغيني ديابلو",12,"V12 بسحب طبيعي (5.7–6.0 لتر)","Naturally aspirated V12 (5.7–6.0L)"],
+ ["gallardo","Lamborghini_Gallardo","Lamborghini Gallardo","لامبورغيني غالاردو",10,"V10 بسحب طبيعي (5.0–5.2 لتر)","Naturally aspirated V10 (5.0–5.2L)"],
+ ["urus","Lamborghini_Urus","Lamborghini Urus","لامبورغيني أوروس",8,"V8 تيربو مزدوج 4.0 لتر","4.0L twin-turbo V8"],
+ ["p1","McLaren_P1","McLaren P1","ماكلارين P1",8,"V8 تيربو مزدوج 3.8 لتر + محرك كهربائي","3.8L twin-turbo V8 + electric motor"],
+ ["720s","McLaren_720S","McLaren 720S","ماكلارين 720S",8,"V8 تيربو مزدوج 4.0 لتر","4.0L twin-turbo V8"],
+ ["mclf1","McLaren_F1","McLaren F1","ماكلارين F1",12,"V12 بسحب طبيعي 6.1 لتر من BMW","6.1L naturally aspirated BMW V12"],
+ ["senna","McLaren_Senna","McLaren Senna","ماكلارين سينا",8,"V8 تيربو مزدوج 4.0 لتر","4.0L twin-turbo V8"],
+ ["570s","McLaren_570S","McLaren 570S","ماكلارين 570S",8,"V8 تيربو مزدوج 3.8 لتر","3.8L twin-turbo V8"],
+ ["artura","McLaren_Artura","McLaren Artura","ماكلارين أرتورا",6,"V6 تيربو مزدوج 3.0 لتر + محرك كهربائي","3.0L twin-turbo V6 + electric motor"],
+ ["speedtail","McLaren_Speedtail","McLaren Speedtail","ماكلارين سبيدتيل",8,"V8 تيربو مزدوج 4.0 لتر + محرك كهربائي","4.0L twin-turbo V8 + electric motor"],
+ ["chiron","Bugatti_Chiron","Bugatti Chiron","بوغاتي شيرون",16,"W16 رباعي التيربو 8.0 لتر","8.0L quad-turbo W16"],
+ ["veyron","Bugatti_Veyron","Bugatti Veyron","بوغاتي فيرون",16,"W16 رباعي التيربو 8.0 لتر","8.0L quad-turbo W16"],
+ ["eb110","Bugatti_EB110","Bugatti EB110","بوغاتي EB110",12,"V12 رباعي التيربو 3.5 لتر","3.5L quad-turbo V12"],
+ ["gt3","Porsche_911_GT3","Porsche 911 GT3","بورشه 911 GT3",6,"6 سلندرات متقابلة (بوكسر) بسحب طبيعي","Naturally aspirated flat-six (boxer)"],
+ ["918","Porsche_918_Spyder","Porsche 918 Spyder","بورشه 918 سبايدر",8,"V8 بسحب طبيعي 4.6 لتر + محركان كهربائيان","4.6L naturally aspirated V8 + 2 electric motors"],
+ ["cgt","Porsche_Carrera_GT","Porsche Carrera GT","بورشه كاريرا GT",10,"V10 بسحب طبيعي 5.7 لتر","5.7L naturally aspirated V10"],
+ ["959","Porsche_959","Porsche 959","بورشه 959",6,"6 سلندرات متقابلة تيربو مزدوج 2.85 لتر","2.85L twin-turbo flat-six"],
+ ["taycan","Porsche_Taycan","Porsche Taycan","بورشه تايكان",0,"محركان كهربائيان (بدون محرك احتراق)","2 electric motors (no combustion engine)"],
+ ["jesko","Koenigsegg_Jesko","Koenigsegg Jesko","كونيغسيغ يسكو",8,"V8 تيربو مزدوج 5.0 لتر","5.0L twin-turbo V8"],
+ ["agera","Koenigsegg_Agera","Koenigsegg Agera","كونيغسيغ أغيرا",8,"V8 تيربو مزدوج 5.0 لتر","5.0L twin-turbo V8"],
+ ["regera","Koenigsegg_Regera","Koenigsegg Regera","كونيغسيغ ريغيرا",8,"V8 تيربو مزدوج 5.0 لتر + 3 محركات كهربائية","5.0L twin-turbo V8 + 3 electric motors"],
+ ["huayra","Pagani_Huayra","Pagani Huayra","باغاني هوايرا",12,"V12 تيربو مزدوج 6.0 لتر من مرسيدس-AMG","6.0L twin-turbo Mercedes-AMG V12"],
+ ["utopia","Pagani_Utopia","Pagani Utopia","باغاني يوتوبيا",12,"V12 تيربو مزدوج 6.0 لتر من مرسيدس-AMG","6.0L twin-turbo Mercedes-AMG V12"],
+ ["zonda","Pagani_Zonda","Pagani Zonda","باغاني زوندا",12,"V12 بسحب طبيعي من مرسيدس-AMG","Naturally aspirated Mercedes-AMG V12"],
+ ["c8","Chevrolet_Corvette_(C8)","Chevrolet Corvette (C8)","شيفروليه كورفيت C8",8,"V8 بسحب طبيعي 6.2 لتر","6.2L naturally aspirated V8"],
+ ["viper","Dodge_Viper","Dodge Viper","دودج فايبر",10,"V10 بسحب طبيعي (8.0–8.4 لتر)","Naturally aspirated V10 (8.0–8.4L)"],
+ ["gt40","Ford_GT40","Ford GT40","فورد GT40",8,"V8 بسحب طبيعي (4.7–7.0 لتر)","Naturally aspirated V8 (4.7–7.0L)"],
+ ["cobra","AC_Cobra","AC Cobra","إيه سي كوبرا",8,"V8 بسحب طبيعي من فورد (4.3–7.0 لتر)","Naturally aspirated Ford V8 (4.3–7.0L)"],
+ ["gtr","Nissan_GT-R","Nissan GT-R (R35)","نيسان GT-R",6,"V6 تيربو مزدوج 3.8 لتر","3.8L twin-turbo V6"],
+ ["skyline","Nissan_Skyline_GT-R","Nissan Skyline GT-R","نيسان سكايلاين GT-R",6,"6 سلندرات على خط واحد (RB26 تيربو مزدوج في R32–R34)","Inline-six (RB26 twin-turbo in R32–R34)"],
+ ["lfa","Lexus_LFA","Lexus LFA","لكزس LFA",10,"V10 بسحب طبيعي 4.8 لتر","4.8L naturally aspirated V10"],
+ ["lc","Lexus_LC","Lexus LC 500","لكزس LC 500",8,"V8 بسحب طبيعي 5.0 لتر","5.0L naturally aspirated V8"],
+ ["nsx","Honda_NSX_(first_generation)","Honda NSX (NA1)","هوندا NSX",6,"V6 بسحب طبيعي 3.0 لتر مع VTEC","3.0L naturally aspirated V6 with VTEC"],
+ ["2000gt","Toyota_2000GT","Toyota 2000GT","تويوتا 2000GT",6,"6 سلندرات على خط واحد بسحب طبيعي 2.0 لتر","2.0L naturally aspirated inline-six"],
+ ["r8","Audi_R8","Audi R8","أودي R8",10,"V10 بسحب طبيعي 5.2 لتر","5.2L naturally aspirated V10"],
+ ["amggt","Mercedes-AMG_GT","Mercedes-AMG GT","مرسيدس-AMG GT",8,"V8 تيربو مزدوج 4.0 لتر","4.0L twin-turbo V8"],
+ ["sls","Mercedes-Benz_SLS_AMG","Mercedes-Benz SLS AMG","مرسيدس SLS AMG",8,"V8 بسحب طبيعي 6.2 لتر","6.2L naturally aspirated V8"],
+ ["300sl","Mercedes-Benz_300_SL","Mercedes-Benz 300 SL","مرسيدس 300 SL",6,"6 سلندرات على خط واحد 3.0 لتر بحقن مباشر","3.0L direct-injected inline-six"],
+ ["amgone","Mercedes-AMG_One","Mercedes-AMG One","مرسيدس-AMG ون",6,"V6 تيربو 1.6 لتر من الفورمولا 1 + 4 محركات كهربائية","1.6L turbo F1 V6 + 4 electric motors"],
+ ["m1","BMW_M1","BMW M1","بي إم دبليو M1",6,"6 سلندرات على خط واحد بسحب طبيعي 3.5 لتر","3.5L naturally aspirated inline-six"],
+ ["i8","BMW_i8","BMW i8","بي إم دبليو i8",3,"3 سلندرات تيربو 1.5 لتر + محرك كهربائي","1.5L turbo three-cylinder + electric motor"],
+ ["valkyrie","Aston_Martin_Valkyrie","Aston Martin Valkyrie","أستون مارتن فالكيري",12,"V12 بسحب طبيعي 6.5 لتر من كوزورث + محرك كهربائي","6.5L naturally aspirated Cosworth V12 + electric motor"],
+ ["dbs","Aston_Martin_DBS_Superleggera","Aston Martin DBS Superleggera","أستون مارتن DBS سوبرليجيرا",12,"V12 تيربو مزدوج 5.2 لتر","5.2L twin-turbo V12"],
+ ["one77","Aston_Martin_One-77","Aston Martin One-77","أستون مارتن ون-77",12,"V12 بسحب طبيعي 7.3 لتر","7.3L naturally aspirated V12"],
+ ["xj220","Jaguar_XJ220","Jaguar XJ220","جاكوار XJ220",6,"V6 تيربو مزدوج 3.5 لتر","3.5L twin-turbo V6"],
+ ["t50","Gordon_Murray_Automotive_T.50","GMA T.50","غوردون موراي T.50",12,"V12 بسحب طبيعي 3.9 لتر من كوزورث","3.9L naturally aspirated Cosworth V12"],
+ ["a110","Alpine_A110_(2017)","Alpine A110","ألبين A110",4,"4 سلندرات على خط واحد تيربو 1.8 لتر","1.8L turbocharged inline-four"],
+ ["nevera","Rimac_Nevera","Rimac Nevera","ريماك نيفيرا",0,"4 محركات كهربائية (بدون محرك احتراق)","4 electric motors (no combustion engine)"],
+ ["mc20","Maserati_MC20","Maserati MC20","مازيراتي MC20",6,"V6 تيربو مزدوج 3.0 لتر (Nettuno)","3.0L twin-turbo V6 (Nettuno)"],
+ ["mc12","Maserati_MC12","Maserati MC12","مازيراتي MC12",12,"V12 بسحب طبيعي 6.0 لتر","6.0L naturally aspirated V12"]
+];
+const CARS = RAW.map(([id,wiki,name,ar,cyl,engAr,engEn])=>({id,wiki,name,ar,cyl,engine:[engAr,engEn]}));
+const CYL_SET = [0,3,4,6,8,10,12,16];
+
+const THEMES = [
+ {id:"graphite",bg:"#131518",n:["رمادي","Graphite"]},
+ {id:"black",bg:"#050505",n:["أسود","Black"]},
+ {id:"navy",bg:"#0d1524",n:["كحلي","Navy"]},
+ {id:"wine",bg:"#1d0e13",n:["عنابي","Wine"]},
+ {id:"forest",bg:"#0e1a14",n:["أخضر","Racing green"]},
+ {id:"sand",bg:"#e9e4da",n:["رملي","Sand"]},
+ {id:"light",bg:"#f2f3f5",n:["أبيض","White"]}
+];
+
+const T = {
+ ar:{sub:"خمّن السيارة الخارقة",score:"النقاط",streak:"السلسلة",tabPlay:"التحديات",tabBoard:"لوحة الصدارة",
+  heroH:"هل تعرف السيارات الخارقة من أول نظرة؟",
+  heroP:"صورة حقيقية للسيارة فقط وعشر ثوانٍ لكل سؤال. كلما أجبت أسرع ربحت نقاطاً أكثر، والإجابات الصحيحة المتتالية ترفع المكافأة.",
+  rules:["حتى 100 نقطة لكل إجابة حسب سرعتك","+25 لكل خطوة في السلسلة","انتهاء الوقت يُحسب خطأ"],
+  pbLabel:"الأفضل",restart:"إعادة الجولة",home:"تغيير النمط",keys:"على الكمبيوتر: الأرقام 1–4 لاختيار الإجابة",
+  loading:"جارٍ تحميل صورة السيارة…",
+  q:{name:"ما اسم هذه السيارة؟",engine:"ما محرك هذه السيارة؟",cyl:"كم عدد سلندرات هذه السيارة؟"},
+  plus:p=>`+${p}`,timeUp:"انتهى الوقت!",wrong:"خطأ",
+  roundOver:"انتهت جولة",newBest:"رقم قياسي جديد لهذا النمط!",bestFor:"أفضل نتيجة لك في هذا النمط:",
+  correctN:"إجابات صحيحة",maxStreak:"أطول سلسلة",acc:"الدقة",again:"العب مجدداً",
+  share:"مشاركة النتيجة",shareWa:"واتساب",copied:"تم نسخ النتيجة",
+  shareText:(s,c,m)=>`🏎️ حققت ${s} نقطة في Name the Supercar (${m}) وأجبت ${c} من 10 صح. تقدر تتفوق علي؟`,
+  settings:"الإعدادات",lang:"اللغة",theme:"لون الخلفية",custom:"لون آخر",playerName:"اسمك في لوحة الصدارة",namePh:"اكتب اسمك",
+  data:"البيانات",resetBest:"مسح أرقامي",resetConfirm:"اضغط مرة أخرى للتأكيد",resetDone:"تم المسح",close:"إغلاق",
+  failT:"تعذّر تحميل صور السيارات",
+  failP:"الصور تُجلب مباشرة من ويكيبيديا وتحتاج اتصالاً بالإنترنت. إذا كانت اللعبة مفتوحة داخل معاينة Claude فهي تحجب الصور الخارجية؛ افتحها من متصفحك.",
+  retry:"إعادة المحاولة",
+  cylN:n=>n===0?"بدون سلندرات (كهربائية)":n<=10?`${n} سلندرات`:`${n} سلندر`,
+  modes:{name:["خمّن السيارة","من الصورة فقط، اختر اسمها الصحيح."],engine:["خمّن المحرك","من الصورة وحدها: ما نوع المحرك وسعته؟"],cyl:["عدد السلندرات","من 3 إلى 16، أو بدون سلندرات إطلاقاً."],mixed:["التحدي المختلط","أسئلة متناوبة من الأنماط الثلاثة."]},
+  globalH:"الصدارة العالمية",globalP:"أفضل 20 لاعباً في العالم لكل نمط.",
+  myH:"أرقامي",myP:"أفضل أرقامك على هذا الجهاز.",
+  topScore:"أعلى نقاط",topStreak:"أطول سلسلة",games:"الجولات",accuracy:"الدقة",mode:"النمط",player:"اللاعب",points:"النقاط",
+  emptyBoard:"لم تُكمل أي جولة بعد. أكمل تحدياً لتظهر أرقامك هنا.",
+  gEmpty:"لا توجد نتائج في هذا النمط بعد. كن أول من يسجّل!",gLoading:"جارٍ تحميل الصدارة…",gError:"تعذّر تحميل لوحة الصدارة العالمية. تحقق من الإنترنت.",
+  submitH:"سجّل نتيجتك في الصدارة العالمية",submitBtn:"إرسال",submitting:"جارٍ الإرسال…",submitted:"تم تسجيل نتيجتك في الصدارة العالمية ✓",submitFail:"تعذّر إرسال النتيجة. حاول لاحقاً.",zeroScore:"النتيجة صفر لا تُسجّل في الصدارة."},
+ en:{sub:"Guess the hypercar",score:"Score",streak:"Streak",tabPlay:"Challenges",tabBoard:"Leaderboard",
+  heroH:"Can you name a supercar at first sight?",
+  heroP:"Just a real photo and ten seconds per question. Answer faster to earn more points; correct answers in a row raise the bonus.",
+  rules:["Up to 100 points per answer, based on speed","+25 per streak step","Running out of time counts as wrong"],
+  pbLabel:"Best",restart:"Restart round",home:"Change mode",keys:"On a keyboard: press 1–4 to answer",
+  loading:"Loading car photo…",
+  q:{name:"What is this car?",engine:"What engine does this car have?",cyl:"How many cylinders does this car have?"},
+  plus:p=>`+${p}`,timeUp:"Time's up!",wrong:"Wrong",
+  roundOver:"Round over:",newBest:"New personal best for this mode!",bestFor:"Your best in this mode:",
+  correctN:"Correct",maxStreak:"Longest streak",acc:"Accuracy",again:"Play again",
+  share:"Share result",shareWa:"WhatsApp",copied:"Result copied",
+  shareText:(s,c,m)=>`🏎️ I scored ${s} points in Name the Supercar (${m}) with ${c}/10 correct. Can you beat me?`,
+  settings:"Settings",lang:"Language",theme:"Background color",custom:"Custom",playerName:"Your leaderboard name",namePh:"Type your name",
+  data:"Data",resetBest:"Clear my records",resetConfirm:"Tap again to confirm",resetDone:"Cleared",close:"Close",
+  failT:"Couldn't load the car photos",
+  failP:"Photos load live from Wikipedia and need an internet connection. Inside a Claude preview external photos are blocked; open the game in your browser.",
+  retry:"Try again",
+  cylN:n=>n===0?"None (electric)":`${n} cylinders`,
+  modes:{name:["Name the car","Only the photo. Pick the right name."],engine:["Guess the engine","From the photo alone: what's under the hood?"],cyl:["Cylinder count","From 3 to 16, or none at all."],mixed:["Mixed challenge","Alternating questions from all three modes."]},
+  globalH:"World leaderboard",globalP:"Top 20 players worldwide in each mode.",
+  myH:"My records",myP:"Your best numbers on this device.",
+  topScore:"Top score",topStreak:"Longest streak",games:"Rounds",accuracy:"Accuracy",mode:"Mode",player:"Player",points:"Points",
+  emptyBoard:"No finished rounds yet. Complete a challenge and your records will show up here.",
+  gEmpty:"No scores in this mode yet. Be the first!",gLoading:"Loading leaderboard…",gError:"Couldn't load the world leaderboard. Check your connection.",
+  submitH:"Post your score to the world leaderboard",submitBtn:"Submit",submitting:"Submitting…",submitted:"Your score is on the world leaderboard ✓",submitFail:"Couldn't submit your score. Try again later.",zeroScore:"A zero score isn't posted."}
+};
+const MODE_IDS = ["name","engine","cyl","mixed"];
+const MODE_IC = {name:"01",engine:"02",cyl:"03",mixed:"04"};
+const ROUND = 10, QTIME = 10000, MAX_ROUND_SCORE = 2125;
+const K = {lang:"nts-lang", stats:"nts-stats-v1", oldBest:"nts-best-v2", theme:"nts-theme", name:"nts-name"};
+
+/* ===== HELPERS ===== */
+const $ = id => document.getElementById(id);
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const fmt = n => Number(n).toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>"]/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+function load(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} }
+function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+const ENGINES = [...new Set(CARS.map(c=>c.engine[1]))];
+const engineLabel = en => CARS.find(c=>c.engine[1]===en).engine[LI()];
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>t.hidden=true,2200); }
+
+/* ===== THEME (derived from one background color) ===== */
+const hex2rgb = h => { h=h.replace("#",""); if(h.length===3) h=h.split("").map(x=>x+x).join(""); const n=parseInt(h,16); return [n>>16,(n>>8)&255,n&255]; };
+const rgb2hex = c => "#"+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,"0")).join("");
+const mix = (a,b,t) => { const A=hex2rgb(a),B=hex2rgb(b); return rgb2hex(A.map((v,i)=>v+(B[i]-v)*t)); };
+const lum = h => { const [r,g,b]=hex2rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);}); return .2126*r+.7152*g+.0722*b; };
+function applyTheme(bg){
+  if (!/^#[0-9a-f]{6}$/i.test(bg)) bg = THEMES[0].bg;
+  const dark = lum(bg) < .35;
+  const fg = dark ? "#e6e8eb" : "#17191c";
+  const r = document.documentElement.style;
+  const [br,bgc,bb] = hex2rgb(bg);
+  const v = dark ? {
+    "--bg":bg,"--panel":mix(bg,"#ffffff",.05),"--panel-2":mix(bg,"#ffffff",.09),"--line":mix(bg,"#ffffff",.15),
+    "--fg":fg,"--muted":mix(fg,bg,.42),"--accent":mix(fg,bg,.22),"--on-accent":bg,
+    "--ok":"#6fae86","--bad":"#c97575"
+  } : {
+    "--bg":bg,"--panel":mix(bg,"#ffffff",.6),"--panel-2":mix(bg,"#000000",.04),"--line":mix(bg,"#000000",.13),
+    "--fg":fg,"--muted":mix(fg,bg,.45),"--accent":mix(fg,bg,.12),"--on-accent":mix(bg,"#ffffff",.6),
+    "--ok":"#2f8a55","--bad":"#b54848"
+  };
+  for (const k in v) r.setProperty(k, v[k]);
+  r.setProperty("--bar", `rgba(${br},${bgc},${bb},.92)`);
+  r.setProperty("--accent-soft", dark ? "rgba(255,255,255,.08)" : "rgba(0,0,0,.06)");
+  r.setProperty("color-scheme", dark ? "dark" : "light");
+  const mt = document.querySelector('meta[name="theme-color"]') || Object.assign(document.head.appendChild(document.createElement("meta")),{name:"theme-color"});
+  mt.content = bg;
+  S.theme = bg; save(K.theme,bg);
+  renderSwatches();
+}
+function renderSwatches(){
+  const box=$("swatches"); if(!box) return;
+  const li=LI(); const isPreset = THEMES.some(t=>t.bg===S.theme);
+  box.innerHTML = THEMES.map(t=>`<button class="sw" data-bg="${t.bg}" aria-pressed="${t.bg===S.theme}"><i style="background:${t.bg}"></i><span>${t.n[li]}</span></button>`).join("") +
+    `<label class="sw custom" aria-pressed="${!isPreset}"><i ${!isPreset?`style="background:${S.theme}"`:""}></i><span>${L().custom}</span><input type="color" id="custom-color" value="${S.theme}" aria-label="${L().custom}"></label>`;
+}
+
+/* ===== PHOTOS (Wikipedia lead image) ===== */
+const photoCache = new Map();
+function fetchT(url, ms, opt={}){ const ac=new AbortController(); const t=setTimeout(()=>ac.abort(),ms); return fetch(url,{...opt,signal:ac.signal}).finally(()=>clearTimeout(t)); }
+function loadImg(url){
+  return new Promise(res=>{
+    const i=new Image(); const t=setTimeout(()=>res(false),15000);
+    i.onload=()=>{clearTimeout(t);res(i.naturalWidth>0);};
+    i.onerror=()=>{clearTimeout(t);res(false);};
+    i.src=url;
+  });
+}
+async function resolvePhoto(car){
+  const cands=[];
+  try{
+    const r = await fetchT("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(car.wiki), 9000);
+    if (r.ok){
+      const d = await r.json(); const o=d.originalimage, th=d.thumbnail;
+      if (th && th.source && o && o.width>960 && /\/\d+px-/.test(th.source)) cands.push(th.source.replace(/\/\d+px-/,"/960px-"));
+      if (o && o.source && !/\.(svg|tif|tiff)$/i.test(o.source)) cands.push(o.source);
+      if (th && th.source) cands.push(th.source);
+    }
+  }catch(e){}
+  for (const u of cands){ if (await loadImg(u)) return u; }
+  return null;
+}
+function photoFor(car){ if(!photoCache.has(car.id)) photoCache.set(car.id, resolvePhoto(car)); return photoCache.get(car.id); }
+
+/* ===== STATE ===== */
+let S = { lang: load(K.lang,"ar")==="en"?"en":"ar", theme: load(K.theme, THEMES[0].bg), name: load(K.name,""),
+  mode:"name", queue:[], ptr:0, n:0, score:0, streak:0, maxStreak:0, correct:0, q:null, answered:false, chosen:-1,
+  token:0, screen:"start", failed:false, tick:null, qStart:0, boardMode:"name", submitState:"" };
+const L = () => T[S.lang];
+const LI = () => S.lang==="ar"?0:1;
+const freshStats = (old={}) => Object.fromEntries(MODE_IDS.map(m=>[m,{best:old[m]||0,streak:0,games:0,correct:0,asked:0}]));
+let stats = load(K.stats, null) || freshStats(load(K.oldBest, {}));
+MODE_IDS.forEach(m=>{ if(!stats[m]) stats[m]=freshStats()[m]; });
+const bestOf = m => stats[m].best || 0;
+const arrow = () => S.lang==="ar" ? "←" : "→";
+
+/* ===== CHROME ===== */
+function applyLang(){
+  const html=document.documentElement;
+  html.lang=S.lang; html.dir=S.lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(el=>{ el.textContent = L()[el.dataset.t]; });
+  $("lang-ar").setAttribute("aria-pressed", S.lang==="ar");
+  $("lang-en").setAttribute("aria-pressed", S.lang==="en");
+  $("open-settings").setAttribute("aria-label", L().settings);
+  $("player-name").placeholder = L().namePh;
+  $("rules").innerHTML = L().rules.map(r=>`<span>${r}</span>`).join("");
+  renderSwatches(); renderModeCards(); renderBoard(false);
+  if (S.screen==="game") renderGame();
+  if (S.screen==="result") renderResult();
+}
+function renderModeCards(){
+  $("mode-cards").innerHTML = MODE_IDS.map(m=>`
+    <button class="mode-card" data-mode="${m}">
+      <span class="ic ltr">${MODE_IC[m]}</span>
+      <span class="txt"><h3>${L().modes[m][0]}</h3><p>${L().modes[m][1]}</p></span>
+      <span class="pb">${L().pbLabel}<b>${fmt(bestOf(m))}</b></span>
+      <span class="go" aria-hidden="true">${arrow()}</span>
+    </button>`).join("");
+}
+function updateGauges(bump){
+  $("score").textContent = fmt(S.score);
+  $("streak").textContent = S.streak;
+  (bump||[]).forEach(id=>{const g=$(id); g.classList.remove("bump"); void g.offsetWidth; g.classList.add("bump");});
+}
+function show(screen){
+  S.screen=screen;
+  for (const s of ["start","board","game","result"]) $("screen-"+s).hidden = s!==screen;
+  const inGame = screen==="game"||screen==="result";
+  $("g-score").hidden = $("g-streak").hidden = !inGame;
+  document.querySelectorAll("#tabs .tab").forEach(b=>b.setAttribute("aria-pressed", (b.dataset.tab==="board") === (screen==="board")));
+  if (screen==="board") renderBoard(true);
+  if (screen==="start") renderModeCards();
+  if (screen!=="game") stopTimer();
+  window.scrollTo({top:0});
+}
+
+/* ===== LEADERBOARD ===== */
+function renderLocal(){
+  const t=L();
+  const sum = k => MODE_IDS.reduce((a,m)=>a+stats[m][k],0);
+  const totGames=sum("games"), totCorrect=sum("correct"), totAsked=sum("asked");
+  $("tiles").innerHTML = [
+    [t.topScore, fmt(Math.max(...MODE_IDS.map(bestOf)))], [t.topStreak, Math.max(...MODE_IDS.map(m=>stats[m].streak))],
+    [t.games, totGames], [t.accuracy, totAsked ? Math.round(totCorrect/totAsked*100)+"%" : "—"]
+  ].map(([k,v])=>`<div class="tile"><span>${k}</span><b>${v}</b></div>`).join("");
+  $("board-rows").innerHTML = !totGames ? `<div class="empty">${t.emptyBoard}</div>` :
+    `<div class="row head"><span>${t.mode}</span><span class="n">${t.topScore}</span><span class="n">${t.topStreak}</span><span class="n">${t.games}</span></div>` +
+    MODE_IDS.map(m=>`<div class="row"><b>${t.modes[m][0]}</b><span class="n">${fmt(bestOf(m))}</span><span class="n">${stats[m].streak}</span><span class="n">${stats[m].games}</span></div>`).join("");
+}
+const sbHeaders = () => {   // legacy anon keys are JWTs (eyJ…); new "publishable" keys go in apikey only
+  const h = {apikey:SUPABASE_KEY, "Content-Type":"application/json"};
+  if (SUPABASE_KEY.startsWith("eyJ")) h.Authorization = "Bearer "+SUPABASE_KEY;
+  return h;
+};
+let gCache = {};
+async function loadGlobal(mode, force){
+  if (!force && gCache[mode] && Date.now()-gCache[mode].at < 30000) return gCache[mode].rows;
+  const url = `${SUPABASE_URL}/rest/v1/scores?select=name,score,max_streak&mode=eq.${mode}&order=score.desc,created_at.asc&limit=20`;
+  const r = await fetchT(url, 10000, {headers:sbHeaders()});
+  if (!r.ok) throw new Error(r.status);
+  const rows = await r.json();
+  gCache[mode] = {rows, at:Date.now()};
+  return rows;
+}
+function renderGlobal(fetchNow){
+  const t=L();
+  $("global-sec").hidden = !GLOBAL_ON;
+  if (!GLOBAL_ON) return;
+  $("g-chips").innerHTML = MODE_IDS.map(m=>`<button class="chip" data-gmode="${m}" aria-pressed="${m===S.boardMode}">${t.modes[m][0]}</button>`).join("");
+  const mode=S.boardMode, box=$("g-rows");
+  const draw = rows => {
+    box.innerHTML = !rows.length ? `<div class="empty">${t.gEmpty}</div>` :
+      `<div class="row g head"><span class="rk">#</span><span>${t.player}</span><span class="n">${t.points}</span><span class="n">${t.streak}</span></div>` +
+      rows.map((r,i)=>`<div class="row g ${i<3?"top"+(i+1):""} ${S.name && r.name===S.name?"me":""}"><span class="rk">${i+1}</span><b>${esc(r.name)}</b><span class="n">${fmt(r.score)}</span><span class="n">${r.max_streak}</span></div>`).join("");
+  };
+  if (gCache[mode]) draw(gCache[mode].rows); else box.innerHTML = `<div class="empty">${t.gLoading}</div>`;
+  if (!fetchNow) return;
+  loadGlobal(mode).then(rows=>{ if(S.boardMode===mode && S.screen==="board") draw(rows); })
+    .catch(()=>{ if(S.boardMode===mode && !gCache[mode]) box.innerHTML = `<div class="empty">${t.gError}</div>`; });
+}
+function renderBoard(fetchNow){ renderLocal(); renderGlobal(fetchNow); }
+
+async function submitScore(){
+  const name = (S.name||"").trim();
+  if (!GLOBAL_ON || !name || S.score<=0 || S.submitState==="done" || S.submitState==="sending") return;
+  S.submitState="sending"; renderSubmit();
+  try{
+    const r = await fetchT(`${SUPABASE_URL}/rest/v1/scores`, 10000, {method:"POST", headers:{...sbHeaders(), Prefer:"return=minimal"},
+      body: JSON.stringify({name, mode:S.mode, score:S.score, correct:S.correct, max_streak:S.maxStreak})});
+    S.submitState = r.ok ? "done" : "fail";
+    if (r.ok) delete gCache[S.mode];
+  }catch(e){ S.submitState="fail"; }
+  renderSubmit();
+}
+function renderSubmit(){
+  const box=$("r-submit"), t=L();
+  if (!GLOBAL_ON){ box.hidden=true; return; }
+  box.hidden=false;
+  if (S.score<=0){ box.innerHTML=`<span class="status">${t.zeroScore}</span>`; return; }
+  if (S.submitState==="done"){ box.innerHTML=`<span class="status ok">${t.submitted}</span>`; return; }
+  if (S.submitState==="sending"){ box.innerHTML=`<span class="status">${t.submitting}</span>`; return; }
+  box.innerHTML = `<b style="font-size:.9rem">${t.submitH}</b>
+    <form class="line" id="submit-form"><input class="input" id="submit-name" maxlength="20" placeholder="${t.namePh}" value="${esc(S.name||"")}" required><button class="btn primary" style="flex:none;min-width:0">${t.submitBtn}</button></form>
+    ${S.submitState==="fail"?`<span class="status bad">${t.submitFail}</span>`:""}`;
+  $("submit-form").onsubmit = e => { e.preventDefault(); const v=$("submit-name").value.trim().slice(0,20); if(!v) return; S.name=v; save(K.name,v); $("player-name").value=v; submitScore(); };
+}
+
+/* ===== ROUND FLOW ===== */
+function typeFor(n){ return S.mode!=="mixed" ? S.mode : ["name","engine","cyl"][n%3]; }
+function buildQuestion(car,type){
+  let correct, pool;
+  if (type==="name"){ correct=car.id; pool=shuffle(CARS.filter(c=>c.id!==car.id)).map(c=>c.id); }
+  else if (type==="engine"){ correct=car.engine[1]; pool=shuffle(ENGINES.filter(e=>e!==correct)); }
+  else { correct=car.cyl; pool=shuffle(CYL_SET.filter(x=>x!==car.cyl)); }
+  return { car, type, correct, options: shuffle([correct, ...pool.slice(0,3)]) };
+}
+function startRound(mode){
+  if (mode) S.mode=mode;
+  Object.assign(S,{queue:shuffle(CARS),ptr:0,n:0,score:0,streak:0,maxStreak:0,correct:0,q:null,failed:false,submitState:""});
+  S.queue.slice(0,3).forEach(photoFor);
+  updateGauges();
+  show("game");
+  nextQuestion(true);
+}
+async function nextQuestion(first){
+  stopTimer();
+  if (!first) S.n++;
+  if (S.n>=ROUND) return finish();
+  const token=++S.token;
+  S.q=null; S.answered=false; S.chosen=-1; S.failed=false;
+  renderGame();
+  let car=null, url=null;
+  while (S.ptr < S.queue.length){
+    const c = S.queue[S.ptr++];
+    S.queue.slice(S.ptr, S.ptr+2).forEach(photoFor);
+    const u = await photoFor(c);
+    if (token!==S.token) return;
+    if (u){ car=c; url=u; break; }
+  }
+  if (!car){ if (S.n===0){ S.failed=true; renderGame(); return; } return finish(); }
+  S.q = buildQuestion(car, typeFor(S.n)); S.q.url = url;
+  renderGame(true);
+  startTimer(token);
+}
+
+/* timer */
+function startTimer(token){
+  stopTimer();
+  S.qStart = performance.now();
+  const step = () => {
+    if (token!==S.token || S.answered) return;
+    const left = Math.max(0, QTIME - (performance.now()-S.qStart));
+    $("timer").textContent = "⏱ " + Math.ceil(left/1000);
+    $("timer").classList.toggle("low", left<=3000);
+    $("timebar").classList.toggle("low", left<=3000);
+    $("tbar").style.transform = `scaleX(${left/QTIME})`;
+    if (left<=0){ answer(-1); return; }
+  };
+  step();
+  S.tick = setInterval(step, 100);
+}
+function stopTimer(){ if (S.tick){ clearInterval(S.tick); S.tick=null; } }
+
+function optionLabel(type,val){
+  if (type==="name"){ const c=CARS.find(x=>x.id===val); return S.lang==="ar" ? `<span class="ltr">${esc(c.name)}</span><small>${esc(c.ar)}</small>` : esc(c.name); }
+  if (type==="engine") return esc(engineLabel(val));
+  return esc(L().cylN(val));
+}
+function renderGame(fresh){
+  const t=L(), q=S.q;
+  $("qcount").textContent = `${Math.min(S.n+1,ROUND)} / ${ROUND}`;
+  $("bar").style.width = `${((S.n+(S.answered?1:0))/ROUND)*100}%`;
+  if (S.failed){
+    $("photo").innerHTML = `<div class="loader"><b style="color:#e6e8eb;font-size:1.05rem">${t.failT}</b><span style="max-width:46ch">${t.failP}</span><button class="btn" id="retry">${t.retry}</button></div>`;
+    $("retry").onclick=()=>{ photoCache.clear(); startRound(); };
+    $("timer").textContent=""; $("qtype").textContent=t.modes[S.mode][0]; $("question").textContent="";
+    $("options").innerHTML=""; $("flash").textContent="";
+    return;
+  }
+  if (!q){
+    $("photo").innerHTML = `<div class="loader"><div class="spin"></div><span>${t.loading}</span></div>`;
+    $("timer").textContent="⏱ 10"; $("timer").classList.remove("low"); $("timebar").classList.remove("low"); $("tbar").style.transform="scaleX(1)";
+    $("qtype").textContent = t.modes[typeFor(S.n)][0];
+    $("question").textContent = t.q[typeFor(S.n)];
+    $("options").classList.add("waiting");
+    $("options").innerHTML = [1,2,3,4].map(i=>`<button class="opt" disabled><span class="k">${i}</span><span class="t">&nbsp;</span></button>`).join("");
+    $("flash").textContent=""; $("flash").className="flash";
+    return;
+  }
+  const {type,options,correct}=q;
+  if (fresh || !$("photo").querySelector(".fg")){
+    const p=$("photo");
+    p.innerHTML = `<img class="bgimg" alt="" aria-hidden="true" src="${esc(q.url)}"><img class="fg" alt="${S.lang==="ar"?"صورة السيارة":"Car photo"}" src="${esc(q.url)}">`;
+    p.classList.remove("enter"); void p.offsetWidth; p.classList.add("enter");
+  }
+  $("qtype").textContent = t.modes[type][0];
+  $("question").textContent = t.q[type];
+  $("options").classList.remove("waiting");
+  $("options").innerHTML = options.map((o,i)=>{
+    let cls="opt", mark="";
+    if (S.answered){ if (o===correct){cls+=" correct";mark="✓";} else if (i===S.chosen){cls+=" wrong";mark="✕";} else cls+=" dim"; }
+    return `<button class="${cls}" data-i="${i}" ${S.answered?"disabled":""}><span class="k">${i+1}</span><span class="t">${optionLabel(type,o)}</span><span class="mark">${mark}</span></button>`;
+  }).join("");
+}
+function answer(idx){
+  if (S.answered || !S.q || S.screen!=="game") return;
+  stopTimer();
+  const elapsed = performance.now()-S.qStart;
+  S.answered=true; S.chosen=idx;
+  const ok = idx>=0 && S.q.options[idx]===S.q.correct;
+  const fl=$("flash");
+  if (ok){
+    S.streak++; S.correct++; S.maxStreak=Math.max(S.maxStreak,S.streak);
+    const gained = 50 + Math.round(50*Math.max(0,1-elapsed/QTIME)) + 25*(S.streak-1);
+    S.score += gained;
+    updateGauges(["g-score","g-streak"]);
+    fl.className="flash ok"; fl.textContent=L().plus(gained);
+  } else {
+    S.streak=0; updateGauges();
+    fl.className="flash bad"; fl.textContent = idx<0 ? L().timeUp : L().wrong;
+    try{ navigator.vibrate && navigator.vibrate(120); }catch(e){}
+  }
+  renderGame();
+  const token=S.token;
+  setTimeout(()=>{ if (token===S.token && S.screen==="game") nextQuestion(); }, idx<0?1100:800);
+}
+function finish(){
+  S.token++; stopTimer();
+  S.asked = Math.min(S.n + (S.answered?1:0), ROUND) || ROUND;
+  const st = stats[S.mode];
+  S.isNew = S.score > (st.best||0);
+  if (S.isNew) st.best = S.score;
+  st.streak = Math.max(st.streak, S.maxStreak);
+  st.games++; st.correct += S.correct; st.asked += S.asked;
+  save(K.stats, stats);
+  updateGauges();
+  show("result");
+  renderResult();
+  if (GLOBAL_ON && S.name && S.score>0) submitScore();
+}
+function shareMessage(){
+  const t=L(); let msg = t.shareText(fmt(S.score), S.correct, t.modes[S.mode][0]);
+  if (/^https?:/.test(location.href)) msg += "\n" + location.href.split("#")[0];
+  return msg;
+}
+function renderResult(){
+  const t=L();
+  $("r-title").textContent = `${t.roundOver} ${t.modes[S.mode][0]}`;
+  $("r-score").textContent = fmt(S.score);
+  $("r-best").innerHTML = S.isNew && S.score>0 ? `<span class="newbest">${t.newBest}</span>` : `<span class="hint">${t.bestFor} ${fmt(bestOf(S.mode))}</span>`;
+  $("r-correct").textContent = `${S.correct}/${S.asked}`;
+  $("r-maxstreak").textContent = S.maxStreak;
+  $("r-acc").textContent = Math.round(S.correct/S.asked*100)+"%";
+  $("r-wa").href = "https://wa.me/?text=" + encodeURIComponent(shareMessage());
+  renderSubmit();
+}
+async function shareResult(){
+  const text = shareMessage();
+  if (navigator.share){ try{ await navigator.share({text}); return; }catch(e){ if (e && e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(text); toast(L().copied); }
+  catch(e){ toast(text); }
+}
+
+/* ===== EVENTS ===== */
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]"); if(!b) return; S.token++; show(b.dataset.tab==="board"?"board":"start");});
+$("mode-cards").addEventListener("click",e=>{const b=e.target.closest("[data-mode]"); if(b) startRound(b.dataset.mode);});
+$("g-chips").addEventListener("click",e=>{const b=e.target.closest("[data-gmode]"); if(!b) return; S.boardMode=b.dataset.gmode; renderGlobal(true);});
+$("options").addEventListener("click",e=>{const b=e.target.closest(".opt[data-i]"); if(b) answer(+b.dataset.i);});
+$("restart").addEventListener("click",()=>startRound());
+$("home").addEventListener("click",()=>{ S.token++; show("start"); });
+$("r-again").addEventListener("click",()=>startRound());
+$("r-home").addEventListener("click",()=>show("start"));
+$("r-share").addEventListener("click",shareResult);
+
+const settings=$("settings");
+let resetArmed=false;
+function openSettings(){ resetArmed=false; $("reset-best").textContent=L().resetBest; $("player-name").value=S.name||""; settings.hidden=false; $("close-settings").focus(); }
+function closeSettings(){
+  const v=$("player-name").value.trim().slice(0,20); S.name=v; save(K.name,v);
+  settings.hidden=true; $("open-settings").focus();
+  if (S.screen==="result") renderSubmit();
+}
+$("open-settings").addEventListener("click",openSettings);
+$("close-settings").addEventListener("click",closeSettings);
+settings.addEventListener("click",e=>{ if(e.target===settings) closeSettings(); });
+document.querySelectorAll(".seg [data-lang]").forEach(b=>b.addEventListener("click",()=>{
+  S.lang=b.dataset.lang; save(K.lang,S.lang); applyLang(); $("reset-best").textContent=L().resetBest; resetArmed=false;
+}));
+$("swatches").addEventListener("click",e=>{const b=e.target.closest(".sw[data-bg]"); if(b) applyTheme(b.dataset.bg);});
+$("swatches").addEventListener("input",e=>{ if(e.target.id==="custom-color"){ const v=e.target.value; applyThemeLive(v); } });
+$("swatches").addEventListener("change",e=>{ if(e.target.id==="custom-color") applyTheme(e.target.value); });
+function applyThemeLive(v){ const keep=renderSwatches; renderSwatches=()=>{}; applyTheme(v); renderSwatches=keep; }
+$("reset-best").addEventListener("click",()=>{
+  if(!resetArmed){ resetArmed=true; $("reset-best").textContent=L().resetConfirm; return; }
+  stats=freshStats(); save(K.stats,stats); try{localStorage.removeItem(K.oldBest);}catch(e){}
+  renderModeCards(); renderBoard(false); resetArmed=false; $("reset-best").textContent=L().resetDone;
+});
+document.addEventListener("keydown",e=>{
+  if (!settings.hidden){ if(e.key==="Escape") closeSettings(); return; }
+  if (S.screen!=="game" || e.target.tagName==="INPUT") return;
+  if (["1","2","3","4"].includes(e.key)) answer(+e.key-1);
+});
+document.addEventListener("visibilitychange",()=>{   // don't let the clock run while the app is in the background
+  if (S.screen!=="game" || !S.q || S.answered) return;
+  if (document.hidden){ S.pausedLeft = QTIME-(performance.now()-S.qStart); stopTimer(); }
+  else if (S.pausedLeft!=null){ const tk=S.token; startTimer(tk); S.qStart = performance.now()-(QTIME-S.pausedLeft); S.pausedLeft=null; }
+});
+
+applyTheme(S.theme);
+applyLang();
+updateGauges();
+</script>
+
+</body>
+</html>

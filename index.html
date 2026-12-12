@@ -407,10 +407,92 @@ const RAW = [
  ["a110","Alpine_A110_(2017)","Alpine A110","ألبين A110",4,"4 سلندرات على خط واحد تيربو 1.8 لتر","1.8L turbocharged inline-four"],
  ["nevera","Rimac_Nevera","Rimac Nevera","ريماك نيفيرا",0,"4 محركات كهربائية (بدون محرك احتراق)","4 electric motors (no combustion engine)"],
  ["mc20","Maserati_MC20","Maserati MC20","مازيراتي MC20",6,"V6 تيربو مزدوج 3.0 لتر (Nettuno)","3.0L twin-turbo V6 (Nettuno)"],
- ["mc12","Maserati_MC12","Maserati MC12","مازيراتي MC12",12,"V12 بسحب طبيعي 6.0 لتر","6.0L naturally aspirated V12"]
+ ["mc12","Maserati_MC12","Maserati MC12","مازيراتي MC12",12,"V12 بسحب طبيعي 6.0 لتر","6.0L naturally aspirated V12"],
+ ["250gto", "Ferrari_250_GTO", "Ferrari 250 GTO", "فيراري 250 GTO", 12, "V12 بسحب طبيعي 3.0 لتر", "3.0L naturally aspirated V12"],
+ ["f50", "Ferrari_F50", "Ferrari F50", "فيراري F50", 12, "V12 بسحب طبيعي 4.7 لتر", "4.7L naturally aspirated V12"],
+ ["599", "Ferrari_599_GTB_Fiorano", "Ferrari 599 GTB Fiorano", "فيراري 599 GTB فيورانو", 12, "V12 بسحب طبيعي 6.0 لتر", "6.0L naturally aspirated V12"],
+ ["california", "Ferrari_California", "Ferrari California", "فيراري كاليفورنيا", 8, "V8 (4.3 لتر بسحب طبيعي أو 3.9 لتر تيربو مزدوج)", "V8 (4.3L naturally aspirated or 3.9L twin-turbo)"],
+ ["f12", "Ferrari_F12berlinetta", "Ferrari F12berlinetta", "فيراري F12 بيرلينيتا", 12, "V12 بسحب طبيعي 6.3 لتر", "6.3L naturally aspirated V12"],
+ ["360", "Ferrari_360", "Ferrari 360 Modena", "فيراري 360 مودينا", 8, "V8 بسحب طبيعي 3.6 لتر", "3.6L naturally aspirated V8"],
+ ["550", "Ferrari_550", "Ferrari 550 Maranello", "فيراري 550 مارانيلو", 12, "V12 بسحب طبيعي 5.5 لتر", "5.5L naturally aspirated V12"],
+ ["f355", "Ferrari_F355", "Ferrari F355", "فيراري F355", 8, "V8 بسحب طبيعي 3.5 لتر", "3.5L naturally aspirated V8"],
+ ["288gto", "Ferrari_288_GTO", "Ferrari 288 GTO", "فيراري 288 GTO", 8, "V8 تيربو مزدوج 2.8 لتر", "2.8L twin-turbo V8"],
+ ["12cilindri", "Ferrari_12Cilindri", "Ferrari 12Cilindri", "فيراري 12 تشيليندري", 12, "V12 بسحب طبيعي 6.5 لتر", "6.5L naturally aspirated V12"],
+ ["sp3", "Ferrari_Daytona_SP3", "Ferrari Daytona SP3", "فيراري دايتونا SP3", 12, "V12 بسحب طبيعي 6.5 لتر", "6.5L naturally aspirated V12"],
+ ["portofino", "Ferrari_Portofino", "Ferrari Portofino", "فيراري بورتوفينو", 8, "V8 تيربو مزدوج 3.9 لتر", "3.9L twin-turbo V8"],
+ ["monza", "Ferrari_Monza_SP1", "Ferrari Monza SP1", "فيراري مونزا SP1", 12, "V12 بسحب طبيعي 6.5 لتر", "6.5L naturally aspirated V12"],
+ ["ff", "Ferrari_FF", "Ferrari FF", "فيراري FF", 12, "V12 بسحب طبيعي 6.3 لتر", "6.3L naturally aspirated V12"],
+ ["sian", "Lamborghini_Sián_FKP_37", "Lamborghini Sián FKP 37", "لامبورغيني سيان FKP 37", 12, "V12 بسحب طبيعي 6.5 لتر + محرك كهربائي", "6.5L naturally aspirated V12 + electric motor"],
+ ["temerario", "Lamborghini_Temerario", "Lamborghini Temerario", "لامبورغيني تيميراريو", 8, "V8 تيربو مزدوج 4.0 لتر + 3 محركات كهربائية", "4.0L twin-turbo V8 + 3 electric motors"],
+ ["veneno", "Lamborghini_Veneno", "Lamborghini Veneno", "لامبورغيني فينينو", 12, "V12 بسحب طبيعي 6.5 لتر", "6.5L naturally aspirated V12"],
+ ["reventon", "Lamborghini_Reventón", "Lamborghini Reventón", "لامبورغيني ريفينتون", 12, "V12 بسحب طبيعي 6.5 لتر", "6.5L naturally aspirated V12"],
+ ["sesto", "Lamborghini_Sesto_Elemento", "Lamborghini Sesto Elemento", "لامبورغيني سيستو إليمنتو", 10, "V10 بسحب طبيعي 5.2 لتر", "5.2L naturally aspirated V10"],
+ ["centenario", "Lamborghini_Centenario", "Lamborghini Centenario", "لامبورغيني سينتيناريو", 12, "V12 بسحب طبيعي 6.5 لتر", "6.5L naturally aspirated V12"],
+ ["650s", "McLaren_650S", "McLaren 650S", "ماكلارين 650S", 8, "V8 تيربو مزدوج 3.8 لتر", "3.8L twin-turbo V8"],
+ ["mp412c", "McLaren_MP4-12C", "McLaren MP4-12C", "ماكلارين MP4-12C", 8, "V8 تيربو مزدوج 3.8 لتر", "3.8L twin-turbo V8"],
+ ["765lt", "McLaren_765LT", "McLaren 765LT", "ماكلارين 765LT", 8, "V8 تيربو مزدوج 4.0 لتر", "4.0L twin-turbo V8"],
+ ["600lt", "McLaren_600LT", "McLaren 600LT", "ماكلارين 600LT", 8, "V8 تيربو مزدوج 3.8 لتر", "3.8L twin-turbo V8"],
+ ["elva", "McLaren_Elva", "McLaren Elva", "ماكلارين إلفا", 8, "V8 تيربو مزدوج 4.0 لتر", "4.0L twin-turbo V8"],
+ ["930", "Porsche_930", "Porsche 911 Turbo (930)", "بورشه 911 تيربو (930)", 6, "6 سلندرات متقابلة (بوكسر) تيربو", "Turbocharged flat-six (boxer)"],
+ ["356", "Porsche_356", "Porsche 356", "بورشه 356", 4, "4 سلندرات متقابلة (بوكسر) بسحب طبيعي", "Naturally aspirated flat-four (boxer)"],
+ ["gt2", "Porsche_911_GT2", "Porsche 911 GT2", "بورشه 911 GT2", 6, "6 سلندرات متقابلة (بوكسر) تيربو مزدوج", "Twin-turbo flat-six (boxer)"],
+ ["928", "Porsche_928", "Porsche 928", "بورشه 928", 8, "V8 بسحب طبيعي (4.5–5.4 لتر)", "Naturally aspirated V8 (4.5–5.4L)"],
+ ["944", "Porsche_944", "Porsche 944", "بورشه 944", 4, "4 سلندرات على خط واحد (2.5–3.0 لتر)", "Inline-four (2.5–3.0L)"],
+ ["c7", "Chevrolet_Corvette_(C7)", "Chevrolet Corvette (C7)", "شيفروليه كورفيت C7", 8, "V8 6.2 لتر (بسحب طبيعي أو بشاحن ميكانيكي)", "6.2L V8 (naturally aspirated or supercharged)"],
+ ["demon", "Dodge_Challenger_SRT_Demon", "Dodge Challenger SRT Demon", "دودج تشالنجر SRT ديمون", 8, "V8 6.2 لتر بشاحن ميكانيكي", "6.2L supercharged V8"],
+ ["venomgt", "Hennessey_Venom_GT", "Hennessey Venom GT", "هينيسي فينوم GT", 8, "V8 تيربو مزدوج 7.0 لتر", "7.0L twin-turbo V8"],
+ ["tuatara", "SSC_Tuatara", "SSC Tuatara", "إس إس سي توآتارا", 8, "V8 تيربو مزدوج 5.9 لتر", "5.9L twin-turbo V8"],
+ ["s7", "Saleen_S7", "Saleen S7", "سالين S7", 8, "V8 7.0 لتر (بسحب طبيعي أو تيربو مزدوج)", "7.0L V8 (naturally aspirated or twin-turbo)"],
+ ["pantera", "De_Tomaso_Pantera", "De Tomaso Pantera", "دي توماسو بانتيرا", 8, "V8 بسحب طبيعي 5.8 لتر من فورد", "5.8L naturally aspirated Ford V8"],
+ ["mx5", "Mazda_MX-5", "Mazda MX-5 Miata", "مازدا MX-5", 4, "4 سلندرات على خط واحد (1.5–2.0 لتر)", "Inline-four (1.5–2.0L)"],
+ ["370z", "Nissan_370Z", "Nissan 370Z", "نيسان 370Z", 6, "V6 بسحب طبيعي 3.7 لتر", "3.7L naturally aspirated V6"],
+ ["zrz34", "Nissan_Z_(RZ34)", "Nissan Z (RZ34)", "نيسان Z الجديدة", 6, "V6 تيربو مزدوج 3.0 لتر", "3.0L twin-turbo V6"],
+ ["s2000", "Honda_S2000", "Honda S2000", "هوندا S2000", 4, "4 سلندرات على خط واحد بسحب طبيعي (2.0–2.2 لتر)", "Naturally aspirated inline-four (2.0–2.2L)"],
+ ["evo", "Mitsubishi_Lancer_Evolution", "Mitsubishi Lancer Evolution", "ميتسوبيشي لانسر إيفو", 4, "4 سلندرات على خط واحد تيربو 2.0 لتر", "2.0L turbocharged inline-four"],
+ ["nsx2", "Honda_NSX_(second_generation)", "Honda NSX (2016)", "هوندا NSX الجيل الثاني", 6, "V6 تيربو مزدوج 3.5 لتر + 3 محركات كهربائية", "3.5L twin-turbo V6 + 3 electric motors"],
+ ["rcf", "Lexus_RC_F", "Lexus RC F", "لكزس RC F", 8, "V8 بسحب طبيعي 5.0 لتر", "5.0L naturally aspirated V8"],
+ ["brz", "Subaru_BRZ", "Subaru BRZ", "سوبارو BRZ", 4, "4 سلندرات متقابلة (بوكسر) بسحب طبيعي (2.0–2.4 لتر)", "Naturally aspirated flat-four (2.0–2.4L)"],
+ ["mr2", "Toyota_MR2", "Toyota MR2", "تويوتا MR2", 4, "4 سلندرات على خط واحد (1.6–2.2 لتر)", "Inline-four (1.6–2.2L)"],
+ ["quattro", "Audi_Quattro", "Audi Quattro", "أودي كواترو", 5, "5 سلندرات على خط واحد تيربو 2.1 لتر", "2.1L turbocharged inline-five"],
+ ["z8", "BMW_Z8", "BMW Z8", "بي إم دبليو Z8", 8, "V8 بسحب طبيعي 4.9 لتر", "4.9L naturally aspirated V8"],
+ ["m2", "BMW_M2", "BMW M2", "بي إم دبليو M2", 6, "6 سلندرات على خط واحد تيربو 3.0 لتر", "3.0L turbocharged inline-six"],
+ ["clkgtr", "Mercedes-Benz_CLK_GTR", "Mercedes-Benz CLK GTR", "مرسيدس CLK GTR", 12, "V12 بسحب طبيعي 6.9 لتر", "6.9L naturally aspirated V12"],
+ ["slr", "Mercedes-Benz_SLR_McLaren", "Mercedes-Benz SLR McLaren", "مرسيدس SLR ماكلارين", 8, "V8 5.4 لتر بشاحن ميكانيكي", "5.4L supercharged V8"],
+ ["db5", "Aston_Martin_DB5", "Aston Martin DB5", "أستون مارتن DB5", 6, "6 سلندرات على خط واحد بسحب طبيعي 4.0 لتر", "4.0L naturally aspirated inline-six"],
+ ["valhalla", "Aston_Martin_Valhalla", "Aston Martin Valhalla", "أستون مارتن فالهالا", 8, "V8 تيربو مزدوج 4.0 لتر + محركات كهربائية", "4.0L twin-turbo V8 + electric motors"],
+ ["vulcan", "Aston_Martin_Vulcan", "Aston Martin Vulcan", "أستون مارتن فولكان", 12, "V12 بسحب طبيعي 7.0 لتر", "7.0L naturally aspirated V12"],
+ ["etype", "Jaguar_E-Type", "Jaguar E-Type", "جاكوار إي-تايب", 6, "6 سلندرات على خط واحد (3.8–4.2 لتر)", "Inline-six (3.8–4.2L)"],
+ ["elise", "Lotus_Elise", "Lotus Elise", "لوتس إليز", 4, "4 سلندرات على خط واحد (1.6–1.8 لتر)", "Inline-four (1.6–1.8L)"],
+ ["evija", "Lotus_Evija", "Lotus Evija", "لوتس إيفيجا", 0, "4 محركات كهربائية (بدون محرك احتراق)", "4 electric motors (no combustion engine)"],
+ ["m600", "Noble_M600", "Noble M600", "نوبل M600", 8, "V8 تيربو مزدوج 4.4 لتر", "4.4L twin-turbo V8"],
+ ["atom", "Ariel_Atom", "Ariel Atom", "أرييل أتوم", 4, "4 سلندرات على خط واحد (2.0–2.4 لتر)", "Inline-four (2.0–2.4L)"],
+ ["lister", "Lister_Storm", "Lister Storm", "ليستر ستورم", 12, "V12 بسحب طبيعي 7.0 لتر", "7.0L naturally aspirated V12"],
+ ["granturismo", "Maserati_GranTurismo", "Maserati GranTurismo", "مازيراتي غراناتوريسمو", 8, "V8 بسحب طبيعي (4.2–4.7 لتر)", "Naturally aspirated V8 (4.2–4.7L)"],
+ ["bora", "Maserati_Bora", "Maserati Bora", "مازيراتي بورا", 8, "V8 بسحب طبيعي (4.7–4.9 لتر)", "Naturally aspirated V8 (4.7–4.9L)"],
+ ["4c", "Alfa_Romeo_4C", "Alfa Romeo 4C", "ألفا روميو 4C", 4, "4 سلندرات على خط واحد تيربو 1.75 لتر", "1.75L turbocharged inline-four"],
+ ["8c", "Alfa_Romeo_8C", "Alfa Romeo 8C Competizione", "ألفا روميو 8C", 8, "V8 بسحب طبيعي 4.7 لتر", "4.7L naturally aspirated V8"],
+ ["stratos", "Lancia_Stratos", "Lancia Stratos", "لانشيا ستراتوس", 6, "V6 بسحب طبيعي 2.4 لتر من فيراري", "2.4L naturally aspirated Ferrari V6"],
+ ["integrale", "Lancia_Delta_HF_Integrale", "Lancia Delta Integrale", "لانشيا دلتا إنتغرالي", 4, "4 سلندرات على خط واحد تيربو 2.0 لتر", "2.0L turbocharged inline-four"],
+ ["montreal", "Alfa_Romeo_Montreal", "Alfa Romeo Montreal", "ألفا روميو مونتريال", 8, "V8 بسحب طبيعي 2.6 لتر", "2.6L naturally aspirated V8"],
+ ["bolide", "Bugatti_Bolide", "Bugatti Bolide", "بوغاتي بوليد", 16, "W16 رباعي التيربو 8.0 لتر", "8.0L quad-turbo W16"],
+ ["divo", "Bugatti_Divo", "Bugatti Divo", "بوغاتي ديفو", 16, "W16 رباعي التيربو 8.0 لتر", "8.0L quad-turbo W16"],
+ ["mistral", "Bugatti_Mistral", "Bugatti Mistral", "بوغاتي ميسترال", 16, "W16 رباعي التيربو 8.0 لتر", "8.0L quad-turbo W16"],
+ ["tourbillon", "Bugatti_Tourbillon", "Bugatti Tourbillon", "بوغاتي توربيون", 16, "V16 بسحب طبيعي 8.3 لتر + 3 محركات كهربائية", "8.3L naturally aspirated V16 + 3 electric motors"],
+ ["centodieci", "Bugatti_Centodieci", "Bugatti Centodieci", "بوغاتي سينتودييتشي", 16, "W16 رباعي التيربو 8.0 لتر", "8.0L quad-turbo W16"],
+ ["gemera", "Koenigsegg_Gemera", "Koenigsegg Gemera", "كونيغسيغ جيميرا", 3, "3 سلندرات تيربو مزدوج 2.0 لتر + 3 محركات كهربائية", "2.0L twin-turbo three-cylinder + 3 electric motors"],
+ ["ccx", "Koenigsegg_CCX", "Koenigsegg CCX", "كونيغسيغ CCX", 8, "V8 4.7 لتر بشاحن ميكانيكي", "4.7L supercharged V8"],
+ ["zenvo", "Zenvo_ST1", "Zenvo ST1", "زينفو ST1", 8, "V8 6.8 لتر بشاحن ميكانيكي وتيربو", "6.8L twin-charged V8"],
+ ["rimacone", "Rimac_Concept_One", "Rimac Concept One", "ريماك كونسبت ون", 0, "4 محركات كهربائية (بدون محرك احتراق)", "4 electric motors (no combustion engine)"],
+ ["roadster", "Tesla_Roadster_(first_generation)", "Tesla Roadster", "تسلا رودستر", 0, "محرك كهربائي واحد (بدون محرك احتراق)", "1 electric motor (no combustion engine)"],
+ ["spyker", "Spyker_C8", "Spyker C8", "سبايكر C8", 8, "V8 بسحب طبيعي 4.2 لتر من أودي", "4.2L naturally aspirated Audi V8"],
+ ["battista", "Pininfarina_Battista", "Pininfarina Battista", "بينينفارينا باتيستا", 0, "4 محركات كهربائية (بدون محرك احتراق)", "4 electric motors (no combustion engine)"],
+ ["owl", "Aspark_Owl", "Aspark Owl", "أسبارك أول", 0, "4 محركات كهربائية (بدون محرك احتراق)", "4 electric motors (no combustion engine)"],
+ ["czinger", "Czinger_21C", "Czinger 21C", "تشينغر 21C", 8, "V8 تيربو مزدوج 2.9 لتر + محركان كهربائيان", "2.9L twin-turbo V8 + 2 electric motors"],
+ ["db9", "Aston_Martin_DB9", "Aston Martin DB9", "أستون مارتن DB9", 12, "V12 بسحب طبيعي 5.9 لتر", "5.9L naturally aspirated V12"],
+ ["w8", "Vector_W8", "Vector W8", "فيكتور W8", 8, "V8 تيربو مزدوج 6.0 لتر", "6.0L twin-turbo V8"]
 ];
 const CARS = RAW.map(([id,wiki,name,ar,cyl,engAr,engEn])=>({id,wiki,name,ar,cyl,engine:[engAr,engEn]}));
-const CYL_SET = [0,3,4,6,8,10,12,16];
+const CYL_SET = [0,3,4,5,6,8,10,12,16];
 
 const THEMES = [
  {id:"graphite",bg:"#131518",n:["رمادي","Graphite"]},
@@ -442,7 +524,7 @@ const T = {
   retry:"إعادة المحاولة",
   cylN:n=>n===0?"بدون سلندرات (كهربائية)":n<=10?`${n} سلندرات`:`${n} سلندر`,
   modes:{name:["خمّن السيارة","من الصورة فقط، اختر اسمها الصحيح."],engine:["خمّن المحرك","من الصورة وحدها: ما نوع المحرك وسعته؟"],cyl:["عدد السلندرات","من 3 إلى 16، أو بدون سلندرات إطلاقاً."],mixed:["التحدي المختلط","أسئلة متناوبة من الأنماط الثلاثة."]},
-  globalH:"الصدارة العالمية",globalP:"أفضل 20 لاعباً في العالم لكل نمط.",
+  globalH:"الصدارة العالمية",globalP:"أفضل 20 لاعباً في العالم، وكل لاعب يظهر مرة وحدة.",totalChip:"مجموع النقاط",bestChip:"أعلى جولة",totalPts:"المجموع",
   myH:"أرقامي",myP:"أفضل أرقامك على هذا الجهاز.",
   topScore:"أعلى نقاط",topStreak:"أطول سلسلة",games:"الجولات",accuracy:"الدقة",mode:"النمط",player:"اللاعب",points:"النقاط",
   emptyBoard:"لم تُكمل أي جولة بعد. أكمل تحدياً لتظهر أرقامك هنا.",
@@ -467,7 +549,7 @@ const T = {
   retry:"Try again",
   cylN:n=>n===0?"None (electric)":`${n} cylinders`,
   modes:{name:["Name the car","Only the photo. Pick the right name."],engine:["Guess the engine","From the photo alone: what's under the hood?"],cyl:["Cylinder count","From 3 to 16, or none at all."],mixed:["Mixed challenge","Alternating questions from all three modes."]},
-  globalH:"World leaderboard",globalP:"Top 20 players worldwide in each mode.",
+  globalH:"World leaderboard",globalP:"Top 20 players worldwide, one row per player.",totalChip:"Total points",bestChip:"Best round",totalPts:"Total",
   myH:"My records",myP:"Your best numbers on this device.",
   topScore:"Top score",topStreak:"Longest streak",games:"Rounds",accuracy:"Accuracy",mode:"Mode",player:"Player",points:"Points",
   emptyBoard:"No finished rounds yet. Complete a challenge and your records will show up here.",
@@ -556,7 +638,7 @@ function photoFor(car){ if(!photoCache.has(car.id)) photoCache.set(car.id, resol
 /* ===== STATE ===== */
 let S = { lang: load(K.lang,"ar")==="en"?"en":"ar", theme: load(K.theme, THEMES[0].bg), name: load(K.name,""),
   mode:"name", queue:[], ptr:0, n:0, score:0, streak:0, maxStreak:0, correct:0, q:null, answered:false, chosen:-1,
-  token:0, screen:"start", failed:false, tick:null, qStart:0, boardMode:"name", submitState:"" };
+  token:0, screen:"start", failed:false, tick:null, qStart:0, boardMode:"total", submitState:"" };
 const L = () => T[S.lang];
 const LI = () => S.lang==="ar"?0:1;
 const freshStats = (old={}) => Object.fromEntries(MODE_IDS.map(m=>[m,{best:old[m]||0,streak:0,games:0,correct:0,asked:0}]));
@@ -626,7 +708,9 @@ const sbHeaders = () => {   // legacy anon keys are JWTs (eyJ…); new "publisha
 let gCache = {};
 async function loadGlobal(mode, force){
   if (!force && gCache[mode] && Date.now()-gCache[mode].at < 30000) return gCache[mode].rows;
-  const url = `${SUPABASE_URL}/rest/v1/scores?select=name,score,max_streak&mode=eq.${mode}&order=score.desc,created_at.asc&limit=500`;
+  const url = mode==="total" ? `${SUPABASE_URL}/rest/v1/lb_total?select=name,score:total,max_streak:rounds&order=total.desc&limit=20`
+    : mode==="best" ? `${SUPABASE_URL}/rest/v1/lb_best?select=name,score,max_streak&order=score.desc&limit=20`
+    : `${SUPABASE_URL}/rest/v1/scores?select=name,score,max_streak&mode=eq.${mode}&order=score.desc,created_at.asc&limit=500`;
   const r = await fetchT(url, 10000, {headers:sbHeaders()});
   if (!r.ok) throw new Error(r.status);
   const all = await r.json();
@@ -644,12 +728,13 @@ function renderGlobal(fetchNow){
   const t=L();
   $("global-sec").hidden = !GLOBAL_ON;
   if (!GLOBAL_ON) return;
-  $("g-chips").innerHTML = MODE_IDS.map(m=>`<button class="chip" data-gmode="${m}" aria-pressed="${m===S.boardMode}">${t.modes[m][0]}</button>`).join("");
+  const chipName = m => m==="total" ? t.totalChip : m==="best" ? t.bestChip : t.modes[m][0];
+  $("g-chips").innerHTML = ["total","best"].map(m=>`<button class="chip" data-gmode="${m}" aria-pressed="${m===S.boardMode}">${chipName(m)}</button>`).join("");
   const mode=S.boardMode, box=$("g-rows");
   const draw = rows => {
     box.innerHTML = !rows.length ? `<div class="empty">${t.gEmpty}</div>` :
-      `<div class="row g head"><span class="rk">#</span><span>${t.player}</span><span class="n">${t.points}</span><span class="n">${t.streak}</span></div>` +
-      rows.map((r,i)=>`<div class="row g ${i<3?"top"+(i+1):""} ${S.name && r.name===S.name?"me":""}"><span class="rk">${i+1}</span><b>${esc(r.name)}</b><span class="n">${fmt(r.score)}</span><span class="n">${r.max_streak}</span></div>`).join("");
+      `<div class="row g head"><span class="rk">#</span><span>${t.player}</span><span class="n">${mode==="total"?t.totalPts:t.points}</span><span class="n">${mode==="total"?t.games:t.streak}</span></div>` +
+      rows.map((r,i)=>`<div class="row g ${i<3?"top"+(i+1):""} ${S.name && String(r.name).trim().toLowerCase()===S.name.trim().toLowerCase()?"me":""}"><span class="rk">${i+1}</span><b>${esc(r.name)}</b><span class="n">${fmt(r.score)}</span><span class="n">${r.max_streak}</span></div>`).join("");
   };
   if (gCache[mode]) draw(gCache[mode].rows); else box.innerHTML = `<div class="empty">${t.gLoading}</div>`;
   if (!fetchNow) return;
@@ -666,7 +751,7 @@ async function submitScore(){
     const r = await fetchT(`${SUPABASE_URL}/rest/v1/scores`, 10000, {method:"POST", headers:{...sbHeaders(), Prefer:"return=minimal"},
       body: JSON.stringify({name, mode:S.mode, score:S.score, correct:S.correct, max_streak:S.maxStreak})});
     S.submitState = r.ok ? "done" : "fail";
-    if (r.ok) delete gCache[S.mode];
+    if (r.ok){ delete gCache[S.mode]; delete gCache.total; delete gCache.best; }
   }catch(e){ S.submitState="fail"; }
   renderSubmit();
 }

@@ -873,7 +873,7 @@ async function submitScore(){
 }
 function renderSubmit(){
   const box=$("r-submit"), t=L();
-  if (!GLOBAL_ON || BANKS[S.mode]){ box.hidden=true; return; }
+  if (!GLOBAL_ON){ box.hidden=true; return; }
   box.hidden=false;
   if (S.score<=0){ box.innerHTML=`<span class="status">${t.zeroScore}</span>`; return; }
   if (S.submitState==="done"){ box.innerHTML=`<span class="status ok">${t.submitted}</span>`; return; }
@@ -1026,7 +1026,7 @@ function finish(){
   updateGauges();
   show("result");
   renderResult();
-  if (GLOBAL_ON && !BANKS[S.mode] && S.name && S.score>0) submitScore();
+  if (GLOBAL_ON && S.name && S.score>0) submitScore();
 }
 function shareMessage(){
   const t=L(); let msg = t.shareText(fmt(S.score), S.correct, t.modes[S.mode][0]);

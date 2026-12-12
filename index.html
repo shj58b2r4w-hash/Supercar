@@ -1,9 +1,4 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Name the Supercar</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Name the Supercar</title>
 <meta name="claude:search" content="لعبة تخمين للسيارات الخارقة والرياضية بالعربية والإنجليزية: تظهر صورة حقيقية للسيارة ويختار اللاعب الإجابة من أربعة خيارات خلال عشر ثوانٍ. أوضاع لتخمين الاسم أو المحرك أو عدد السلندرات أو تحدٍّ مختلط، مع لوحة صدارة ومشاركة النتيجة وألوان خلفية قابلة للتخصيص. Supercar photo quiz game.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -113,6 +108,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
 .photo{position:relative;aspect-ratio:16/10;max-width:100%;background:#0a0c10;overflow:hidden}
 .photo .bgimg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(22px) brightness(.45)}
+.photo:has(.qtext){aspect-ratio:auto;min-height:150px;background:var(--panel,#10131a)}
+.qtext{display:grid;place-items:center;min-height:150px;padding:22px 18px;text-align:center;font-size:1.25rem;font-weight:700;line-height:1.6}
 .photo .fg{position:relative;width:100%;height:100%;object-fit:contain;display:block}
 .photo.enter .fg{animation:reveal .45s ease}
 @keyframes reveal{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
@@ -191,10 +188,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;z-index:30}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-
+</style></head><body>
 
 <header class="topbar">
   <div class="wrap row1">
@@ -523,13 +517,13 @@ const T = {
   failP:"الصور تُجلب مباشرة من ويكيبيديا وتحتاج اتصالاً بالإنترنت. إذا كانت اللعبة مفتوحة داخل معاينة Claude فهي تحجب الصور الخارجية؛ افتحها من متصفحك.",
   retry:"إعادة المحاولة",
   cylN:n=>n===0?"بدون سلندرات (كهربائية)":n<=10?`${n} سلندرات`:`${n} سلندر`,
-  modes:{name:["خمّن السيارة","من الصورة فقط، اختر اسمها الصحيح."],engine:["خمّن المحرك","من الصورة وحدها: ما نوع المحرك وسعته؟"],cyl:["عدد السلندرات","من 3 إلى 16، أو بدون سلندرات إطلاقاً."],mixed:["التحدي المختلط","أسئلة متناوبة من الأنماط الثلاثة."]},
+  modes:{name:["خمّن السيارة","من الصورة فقط، اختر اسمها الصحيح."],engine:["خمّن المحرك","من الصورة وحدها: ما نوع المحرك وسعته؟"],cyl:["عدد السلندرات","من 3 إلى 16، أو بدون سلندرات إطلاقاً."],mixed:["التحدي المختلط","أسئلة متناوبة من الأنماط الثلاثة."],general:["أسئلة عامة","جغرافيا، علوم، تاريخ وثقافة."],football:["أسئلة كرة القدم","لاعبون، أندية، منتخبات وبطولات."]},
   globalH:"الصدارة العالمية",globalP:"أفضل 20 لاعباً في العالم، وكل لاعب يظهر مرة وحدة.",totalChip:"مجموع النقاط",bestChip:"أعلى جولة",totalPts:"المجموع",
   myH:"أرقامي",myP:"أفضل أرقامك على هذا الجهاز.",
   topScore:"أعلى نقاط",topStreak:"أطول سلسلة",games:"الجولات",accuracy:"الدقة",mode:"النمط",player:"اللاعب",points:"النقاط",
   emptyBoard:"لم تُكمل أي جولة بعد. أكمل تحدياً لتظهر أرقامك هنا.",
   gEmpty:"لا توجد نتائج في هذا النمط بعد. كن أول من يسجّل!",gLoading:"جارٍ تحميل الصدارة…",gError:"تعذّر تحميل لوحة الصدارة العالمية. تحقق من الإنترنت.",
-  submitH:"سجّل نتيجتك في الصدارة العالمية",submitBtn:"إرسال",submitting:"جارٍ الإرسال…",submitted:"تم تسجيل نتيجتك في الصدارة العالمية ✓",submitFail:"تعذّر إرسال النتيجة. حاول لاحقاً.",zeroScore:"النتيجة صفر لا تُسجّل في الصدارة."},
+  submitH:"سجّل نتيجتك في الصدارة العالمية",submitBtn:"إرسال",submitting:"جارٍ الإرسال…",submitted:"تم تسجيل نتيجتك في الصدارة العالمية ✓",submitFail:"تعذّر إرسال النتيجة. حاول لاحقاً.",zeroScore:"النتيجة صفر لا تُسجّل في الصدارة.",nameTaken:"هذا الاسم مستخدم من لاعب آخر. اختر اسماً مختلفاً."},
  en:{sub:"Guess the hypercar",score:"Score",streak:"Streak",tabPlay:"Challenges",tabBoard:"Leaderboard",
   heroH:"Can you name a supercar at first sight?",
   heroP:"Just a real photo and ten seconds per question. Answer faster to earn more points; correct answers in a row raise the bonus.",
@@ -548,18 +542,135 @@ const T = {
   failP:"Photos load live from Wikipedia and need an internet connection. Inside a Claude preview external photos are blocked; open the game in your browser.",
   retry:"Try again",
   cylN:n=>n===0?"None (electric)":`${n} cylinders`,
-  modes:{name:["Name the car","Only the photo. Pick the right name."],engine:["Guess the engine","From the photo alone: what's under the hood?"],cyl:["Cylinder count","From 3 to 16, or none at all."],mixed:["Mixed challenge","Alternating questions from all three modes."]},
+  modes:{name:["Name the car","Only the photo. Pick the right name."],engine:["Guess the engine","From the photo alone: what's under the hood?"],cyl:["Cylinder count","From 3 to 16, or none at all."],mixed:["Mixed challenge","Alternating questions from all three modes."],general:["General knowledge","Geography, science, history and culture."],football:["Football quiz","Players, clubs, nations and tournaments."]},
   globalH:"World leaderboard",globalP:"Top 20 players worldwide, one row per player.",totalChip:"Total points",bestChip:"Best round",totalPts:"Total",
   myH:"My records",myP:"Your best numbers on this device.",
   topScore:"Top score",topStreak:"Longest streak",games:"Rounds",accuracy:"Accuracy",mode:"Mode",player:"Player",points:"Points",
   emptyBoard:"No finished rounds yet. Complete a challenge and your records will show up here.",
   gEmpty:"No scores in this mode yet. Be the first!",gLoading:"Loading leaderboard…",gError:"Couldn't load the world leaderboard. Check your connection.",
-  submitH:"Post your score to the world leaderboard",submitBtn:"Submit",submitting:"Submitting…",submitted:"Your score is on the world leaderboard ✓",submitFail:"Couldn't submit your score. Try again later.",zeroScore:"A zero score isn't posted."}
+  submitH:"Post your score to the world leaderboard",submitBtn:"Submit",submitting:"Submitting…",submitted:"Your score is on the world leaderboard ✓",submitFail:"Couldn't submit your score. Try again later.",zeroScore:"A zero score isn't posted.",nameTaken:"This username is already taken. Please choose a different one."}
 };
-const MODE_IDS = ["name","engine","cyl","mixed"];
-const MODE_IC = {name:"01",engine:"02",cyl:"03",mixed:"04"};
+/* ===== TEXT QUESTION BANKS (facts checked against published sources; sources are never shown in the UI) ===== */
+// [question ar, question en, correct "ar|en", wrong1, wrong2, wrong3]  (answers without "|" are used in both languages)
+const BANK_RAW = {
+general:[
+["ما أطول مبنى في العالم؟","What is the tallest building in the world?","برج خليفة|Burj Khalifa","برج شنغهاي|Shanghai Tower","برج الساعة (مكة)|Makkah Royal Clock Tower","برج إيفل|Eiffel Tower"],
+["كم الارتفاع الرسمي لقمة إيفرست بعد القياس المشترك لنيبال والصين عام 2020؟","What is Mount Everest's official height after the 2020 Nepal–China survey?","8,848.86 م|8,848.86 m","8,611 م|8,611 m","8,091 م|8,091 m","9,001 م|9,001 m"],
+["ما أكثر دول العالم سكاناً حسب الأمم المتحدة (منذ 2023)؟","Which country is the most populous, according to the UN (since 2023)?","الهند|India","الصين|China","الولايات المتحدة|United States","إندونيسيا|Indonesia"],
+["ما أكبر دولة في العالم مساحة؟","Which is the largest country by area?","روسيا|Russia","كندا|Canada","الصين|China","الولايات المتحدة|United States"],
+["ما أصغر دولة في العالم؟","Which is the world's smallest country?","الفاتيكان|Vatican City","موناكو|Monaco","سان مارينو|San Marino","ليختنشتاين|Liechtenstein"],
+["كم عدد عظام جسم الإنسان البالغ؟","How many bones does an adult human body have?","206","212","198","300"],
+["كم عدد حجرات القلب البشري؟","How many chambers does the human heart have?","4","2","3","5"],
+["من أول إنسان وطئ سطح القمر؟","Who was the first person to walk on the Moon?","نيل أرمسترونغ|Neil Armstrong","باز ألدرين|Buzz Aldrin","يوري غاغارين|Yuri Gagarin","مايكل كولينز|Michael Collins"],
+["في أي عام هبطت مهمة أبولو 11 على القمر؟","In which year did Apollo 11 land on the Moon?","1969","1965","1972","1961"],
+["ما أكبر محيطات العالم؟","Which is the largest ocean?","الهادئ|Pacific","الأطلسي|Atlantic","الهندي|Indian","المتجمد الشمالي|Arctic"],
+["ما أعمق نقطة معروفة في محيطات العالم؟","What is the deepest known point in the oceans?","تشالنجر ديب (خندق ماريانا)|Challenger Deep (Mariana Trench)","خندق بورتوريكو|Puerto Rico Trench","خندق جاوة|Java Trench","خندق بيرو-تشيلي|Peru–Chile Trench"],
+["كم تبلغ سرعة الضوء تقريباً؟","Roughly how fast does light travel?","300,000 كم/ث|300,000 km/s","150,000 كم/ث|150,000 km/s","30,000 كم/ث|30,000 km/s","3,000,000 كم/ث|3,000,000 km/s"],
+["ما عاصمة أستراليا؟","What is the capital of Australia?","كانبيرا|Canberra","سيدني|Sydney","ملبورن|Melbourne","بيرث|Perth"],
+["ما عاصمة كندا؟","What is the capital of Canada?","أوتاوا|Ottawa","تورونتو|Toronto","فانكوفر|Vancouver","مونتريال|Montreal"],
+["ما عاصمة تركيا؟","What is the capital of Turkey?","أنقرة|Ankara","إسطنبول|Istanbul","إزمير|Izmir","أنطاليا|Antalya"],
+["ما عاصمة البرازيل؟","What is the capital of Brazil?","برازيليا|Brasília","ريو دي جانيرو|Rio de Janeiro","ساو باولو|São Paulo","سلفادور|Salvador"],
+["ما عاصمة سلطنة عُمان؟","What is the capital of Oman?","مسقط|Muscat","صلالة|Salalah","صحار|Sohar","نزوى|Nizwa"],
+["ما عاصمة المغرب؟","What is the capital of Morocco?","الرباط|Rabat","الدار البيضاء|Casablanca","مراكش|Marrakesh","فاس|Fez"],
+["ما أكبر الأنهار تدفقاً للمياه في العالم؟","Which river carries the largest volume of water?","الأمازون|Amazon","النيل|Nile","اليانغتسي|Yangtze","المسيسيبي|Mississippi"],
+["ما أكبر صحراء حارة في العالم؟","What is the world's largest hot desert?","الصحراء الكبرى|Sahara","الربع الخالي|Rub' al Khali","كالاهاري|Kalahari","غوبي|Gobi"],
+["ما الرمز الكيميائي للذهب؟","What is the chemical symbol of gold?","Au","Ag","Gd","Go"],
+["ما الرمز الكيميائي للصوديوم؟","What is the chemical symbol of sodium?","Na","So","Sd","S"],
+["عند أي درجة يغلي الماء النقي عند مستوى سطح البحر؟","At what temperature does pure water boil at sea level?","100 °م|100 °C","90 °م|90 °C","110 °م|110 °C","120 °م|120 °C"],
+["ما أقرب كواكب المجموعة الشمسية إلى الشمس؟","Which planet is closest to the Sun?","عطارد|Mercury","الزهرة|Venus","المريخ|Mars","الأرض|Earth"],
+["ما أكبر كواكب المجموعة الشمسية؟","What is the largest planet in the Solar System?","المشتري|Jupiter","زحل|Saturn","نبتون|Neptune","أورانوس|Uranus"],
+["أي كوكب يُعرف بالكوكب الأحمر؟","Which planet is known as the Red Planet?","المريخ|Mars","الزهرة|Venus","عطارد|Mercury","المشتري|Jupiter"],
+["كم عدد كواكب المجموعة الشمسية؟","How many planets are in the Solar System?","8","9","7","10"],
+["من كتب مسرحية «هاملت»؟","Who wrote the play Hamlet?","ويليام شكسبير|William Shakespeare","تشارلز ديكنز|Charles Dickens","كريستوفر مارلو|Christopher Marlowe","جون ميلتون|John Milton"],
+["من رسم لوحة «الموناليزا»؟","Who painted the Mona Lisa?","ليوناردو دا فينشي|Leonardo da Vinci","مايكل أنجلو|Michelangelo","رافائيل|Raphael","فان غوخ|Van Gogh"],
+["من رسم لوحة «الليلة المرصعة بالنجوم»؟","Who painted The Starry Night?","فان غوخ|Van Gogh","كلود مونيه|Claude Monet","بيكاسو|Picasso","سلفادور دالي|Salvador Dalí"],
+["في أي دولة يقع برج إيفل؟","In which country is the Eiffel Tower?","فرنسا|France","إيطاليا|Italy","بلجيكا|Belgium","إسبانيا|Spain"],
+["في أي دولة تقع أهرامات الجيزة؟","In which country are the Pyramids of Giza?","مصر|Egypt","السودان|Sudan","المكسيك|Mexico","الأردن|Jordan"],
+["في أي دولة يقع تاج محل؟","In which country is the Taj Mahal?","الهند|India","باكستان|Pakistan","إيران|Iran","بنغلادش|Bangladesh"],
+["في أي دولة يقع سور الصين العظيم؟","In which country is the Great Wall?","الصين|China","اليابان|Japan","منغوليا|Mongolia","كوريا الجنوبية|South Korea"],
+["في أي دولة تقع مدينة ماتشو بيتشو القديمة؟","In which country is Machu Picchu?","بيرو|Peru","المكسيك|Mexico","تشيلي|Chile","بوليفيا|Bolivia"],
+["في أي عام انتهت الحرب العالمية الثانية؟","In which year did World War II end?","1945","1944","1946","1939"],
+["في أي عام سقط جدار برلين؟","In which year did the Berlin Wall fall?","1989","1991","1985","1979"],
+["من سجّل براءة اختراع الهاتف عام 1876؟","Who patented the telephone in 1876?","ألكسندر غراهام بيل|Alexander Graham Bell","توماس إديسون|Thomas Edison","نيكولا تسلا|Nikola Tesla","ماركوني|Marconi"],
+["من وضع النظرية النسبية؟","Who developed the theory of relativity?","ألبرت أينشتاين|Albert Einstein","إسحاق نيوتن|Isaac Newton","ستيفن هوكينغ|Stephen Hawking","نيلز بور|Niels Bohr"],
+["ما أكبر حيوان ثديي في العالم؟","What is the largest mammal?","الحوت الأزرق|Blue whale","الفيل الإفريقي|African elephant","الزرافة|Giraffe","فرس النهر|Hippopotamus"],
+["ما أسرع حيوان بري؟","What is the fastest land animal?","الفهد|Cheetah","الأسد|Lion","النمر|Leopard","الحصان|Horse"],
+["ما عملة اليابان؟","What is Japan's currency?","الين|Yen","الوون|Won","اليوان|Yuan","الرينغيت|Ringgit"],
+["ما العملة الرسمية في سلطنة عُمان؟","What is Oman's currency?","الريال العُماني|Omani rial","الدرهم|Dirham","الدينار|Dinar","الريال القطري|Qatari riyal"],
+["ما الغاز الأكثر وفرة في الغلاف الجوي للأرض؟","Which gas is most abundant in Earth's atmosphere?","النيتروجين|Nitrogen","الأكسجين|Oxygen","ثاني أكسيد الكربون|Carbon dioxide","الأرغون|Argon"],
+["كم عدد قارات العالم (حسب التقسيم الشائع)؟","How many continents are there (common model)?","7","6","5","8"],
+["ما أكبر جزيرة في العالم؟","What is the world's largest island?","غرينلاند|Greenland","مدغشقر|Madagascar","بورنيو|Borneo","غينيا الجديدة|New Guinea"],
+["ما أكثر لغة يتحدث بها الناس كلغة أم؟","Which language has the most native speakers?","الصينية (الماندرين)|Mandarin Chinese","الإنجليزية|English","الإسبانية|Spanish","الهندية|Hindi"],
+["في أي عام أُطلق أول هاتف آيفون؟","In which year was the first iPhone released?","2007","2005","2009","2010"],
+["أي هذه الأسماء شارك في تأسيس مايكروسوفت؟","Who co-founded Microsoft?","بيل غيتس|Bill Gates","ستيف جوبز|Steve Jobs","مارك زوكربيرغ|Mark Zuckerberg","إيلون ماسك|Elon Musk"],
+["ما أصلب مادة طبيعية معروفة؟","What is the hardest natural material?","الألماس|Diamond","الكوارتز|Quartz","الجرانيت|Granite","الحديد|Iron"],
+["أي مكان هو الأخفض على سطح اليابسة؟","Which is the lowest land area on Earth?","شاطئ البحر الميت|Dead Sea shore","وادي الموت|Death Valley","بحيرة بايكال|Lake Baikal","منخفض القطارة|Qattara Depression"],
+["ما الجذر التربيعي للعدد 144؟","What is the square root of 144?","12","14","16","11"],
+["أي مدينة استضافت أول دورة أولمبية حديثة عام 1896؟","Which city hosted the first modern Olympics in 1896?","أثينا|Athens","باريس|Paris","لندن|London","روما|Rome"],
+["أي مدينة استضافت أولمبياد 2024؟","Which city hosted the 2024 Olympics?","باريس|Paris","لوس أنجلوس|Los Angeles","طوكيو|Tokyo","لندن|London"]
+],
+football:[
+["من اللاعب الأكثر فوزاً بالكرة الذهبية؟","Which player has won the most Ballon d'Or awards?","ليونيل ميسي|Lionel Messi","كريستيانو رونالدو|Cristiano Ronaldo","ميشيل بلاتيني|Michel Platini","يوهان كرويف|Johan Cruyff"],
+["من فاز بالكرة الذهبية عام 2024؟","Who won the 2024 Ballon d'Or?","رودري|Rodri","فينيسيوس جونيور|Vinícius Júnior","جود بيلينغهام|Jude Bellingham","إرلينغ هالاند|Erling Haaland"],
+["من فاز بالكرة الذهبية عام 2025؟","Who won the 2025 Ballon d'Or?","عثمان ديمبيلي|Ousmane Dembélé","لامين يامال|Lamine Yamal","محمد صلاح|Mohamed Salah","رافينيا|Raphinha"],
+["من فاز بالكرة الذهبية عام 2022؟","Who won the 2022 Ballon d'Or?","كريم بنزيما|Karim Benzema","ليونيل ميسي|Lionel Messi","روبرت ليفاندوفسكي|Robert Lewandowski","كيليان مبابي|Kylian Mbappé"],
+["أي نادٍ هو الأكثر تتويجاً بدوري أبطال أوروبا؟","Which club has won the most European Cup / Champions League titles?","ريال مدريد|Real Madrid","ميلان|AC Milan","بايرن ميونخ|Bayern Munich","ليفربول|Liverpool"],
+["على أي ملعب يلعب ريال مدريد؟","Which stadium is Real Madrid's home?","سانتياغو برنابيو|Santiago Bernabéu","كامب نو|Camp Nou","واندا ميتروبوليتانو|Metropolitano","ميستايا|Mestalla"],
+["على أي ملعب يلعب برشلونة؟","Which stadium is FC Barcelona's home ground?","كامب نو|Camp Nou","سانتياغو برنابيو|Santiago Bernabéu","سان سيرو|San Siro","ماراكانا|Maracanã"],
+["أي نادٍ يلعب على ملعب أنفيلد؟","Which club plays at Anfield?","ليفربول|Liverpool","إيفرتون|Everton","مانشستر يونايتد|Manchester United","نيوكاسل|Newcastle"],
+["أي نادٍ يلعب على ملعب أولد ترافورد؟","Which club plays at Old Trafford?","مانشستر يونايتد|Manchester United","مانشستر سيتي|Manchester City","ليفربول|Liverpool","تشيلسي|Chelsea"],
+["أي نادٍ يلعب على ملعب سيغنال إيدونا بارك؟","Which club plays at Signal Iduna Park?","بوروسيا دورتموند|Borussia Dortmund","بايرن ميونخ|Bayern Munich","شالكه|Schalke","لايبزيغ|RB Leipzig"],
+["أي نادٍ يتقاسم ملعب سان سيرو مع إنتر ميلان؟","Which club shares the San Siro with Inter Milan?","ميلان|AC Milan","يوفنتوس|Juventus","روما|Roma","تورينو|Torino"],
+["في أي مدينة يقع ملعب الماراكانا الشهير؟","In which city is the famous Maracanã stadium?","ريو دي جانيرو|Rio de Janeiro","ساو باولو|São Paulo","برازيليا|Brasília","بوينس آيرس|Buenos Aires"],
+["من يحمل الرقم القياسي لأكثر الأهداف في موسم واحد من الدوري الإنجليزي الممتاز (36 هدفاً)؟","Who holds the Premier League single-season goals record (36)?","إرلينغ هالاند|Erling Haaland","محمد صلاح|Mohamed Salah","آلان شيرر|Alan Shearer","هاري كين|Harry Kane"],
+["أي فريق أنهى موسم 2003-04 في الدوري الإنجليزي دون أي خسارة؟","Which club went unbeaten in the 2003–04 Premier League season?","آرسنال|Arsenal","تشيلسي|Chelsea","مانشستر يونايتد|Manchester United","ليفربول|Liverpool"],
+["أي فريق فاز بالدوري الإنجليزي موسم 2015-16 بقيادة رانييري؟","Which club won the 2015–16 Premier League under Ranieri?","ليستر سيتي|Leicester City","توتنهام|Tottenham","آرسنال|Arsenal","مانشستر سيتي|Manchester City"],
+["أي نادٍ هو الأكثر تتويجاً بالدوري الإنجليزي الممتاز؟","Which club has won the most Premier League titles?","مانشستر يونايتد|Manchester United","مانشستر سيتي|Manchester City","تشيلسي|Chelsea","آرسنال|Arsenal"],
+["من فاز بكأس أمم أوروبا 2020 (أُقيمت 2021) بركلات الترجيح على إنجلترا؟","Who won Euro 2020 (played in 2021), beating England on penalties?","إيطاليا|Italy","إسبانيا|Spain","فرنسا|France","ألمانيا|Germany"],
+["من فاز بكأس أمم أوروبا 2016 على فرنسا في النهائي؟","Who won Euro 2016, beating France in the final?","البرتغال|Portugal","ألمانيا|Germany","إسبانيا|Spain","إيطاليا|Italy"],
+["من فاز بكأس أمم أوروبا 2004 في مفاجأة كبرى؟","Who sensationally won Euro 2004?","اليونان|Greece","البرتغال|Portugal","التشيك|Czech Republic","هولندا|Netherlands"],
+["أي منتخب هو الأكثر تتويجاً بكأس أمم أوروبا؟","Which nation has the most European Championship titles?","إسبانيا|Spain","ألمانيا|Germany","فرنسا|France","إيطاليا|Italy"],
+["من فاز بكأس آسيا 2019 على اليابان في النهائي؟","Who beat Japan in the 2019 Asian Cup final?","قطر|Qatar","السعودية|Saudi Arabia","إيران|Iran","كوريا الجنوبية|South Korea"],
+["من فاز بكأس آسيا 2007 على السعودية في النهائي؟","Who beat Saudi Arabia in the 2007 Asian Cup final?","العراق|Iraq","اليابان|Japan","كوريا الجنوبية|South Korea","إيران|Iran"],
+["أي منتخب هو الأكثر تتويجاً بكأس آسيا؟","Which nation has won the most Asian Cups?","اليابان|Japan","السعودية|Saudi Arabia","إيران|Iran","كوريا الجنوبية|South Korea"],
+["أي منتخب هو الأكثر تتويجاً بكأس الخليج؟","Which nation has won the most Gulf Cups?","الكويت|Kuwait","العراق|Iraq","السعودية|Saudi Arabia","قطر|Qatar"],
+["أي منتخب فاز بكأس الخليج عام 2009 على أرضه ثم عام 2018؟","Which nation won the Gulf Cup in 2009 and again in 2018?","عُمان|Oman","الإمارات|UAE","البحرين|Bahrain","الكويت|Kuwait"],
+["أي منتخب هو الأكثر تتويجاً بكأس الأمم الإفريقية؟","Which nation has the most Africa Cup of Nations titles?","مصر|Egypt","الكاميرون|Cameroon","غانا|Ghana","نيجيريا|Nigeria"],
+["أي نادٍ عاد من تأخره 0-3 ليتعادل مع ميلان في نهائي إسطنبول 2005 ثم فاز بالترجيح؟","Which club came back from 3–0 down vs AC Milan in the 2005 Istanbul final and won on penalties?","ليفربول|Liverpool","مانشستر يونايتد|Manchester United","برشلونة|Barcelona","تشيلسي|Chelsea"],
+["أي نادٍ فاز بنهائي دوري الأبطال 2012 على بايرن في ملعبه بميونخ بركلات الترجيح؟","Which club beat Bayern in Munich on penalties in the 2012 Champions League final?","تشيلسي|Chelsea","مانشستر يونايتد|Manchester United","ريال مدريد|Real Madrid","برشلونة|Barcelona"],
+["من فاز بنهائي دوري الأبطال 2023 في إسطنبول على إنتر ميلان؟","Who beat Inter Milan in the 2023 Champions League final in Istanbul?","مانشستر سيتي|Manchester City","ريال مدريد|Real Madrid","بايرن ميونخ|Bayern Munich","ليفربول|Liverpool"],
+["من فاز بنهائي دوري الأبطال 2024 على دورتموند في ملعب ويمبلي؟","Who beat Dortmund in the 2024 Champions League final at Wembley?","ريال مدريد|Real Madrid","مانشستر سيتي|Manchester City","بايرن ميونخ|Bayern Munich","برشلونة|Barcelona"],
+["من فاز بنهائي دوري الأبطال 2025 على إنتر ميلان بخماسية نظيفة؟","Who beat Inter Milan 5–0 in the 2025 Champions League final?","باريس سان جيرمان|Paris Saint-Germain","آرسنال|Arsenal","برشلونة|Barcelona","بايرن ميونخ|Bayern Munich"],
+["أي لاعب لعب في برشلونة وباريس سان جيرمان وإنتر ميامي؟","Which player has played for Barcelona, PSG and Inter Miami?","ليونيل ميسي|Lionel Messi","نيمار|Neymar","لويس سواريز|Luis Suárez","رونالدينيو|Ronaldinho"],
+["أي لاعب برتغالي لعب في سبورتينغ ومانشستر يونايتد وريال مدريد ويوفنتوس والنصر؟","Which Portuguese player played for Sporting, Man United, Real Madrid, Juventus and Al Nassr?","كريستيانو رونالدو|Cristiano Ronaldo","لويس فيغو|Luís Figo","برونو فرنانديز|Bruno Fernandes","ناني|Nani"],
+["من اللاعب المصري الذي صار هدافاً بارزاً لليفربول؟","Which Egyptian star became a prolific scorer for Liverpool?","محمد صلاح|Mohamed Salah","تريزيغيه|Trezeguet","محمد الننّي|Mohamed Elneny","ميدو|Mido"],
+["أي مهاجم نرويجي انتقل إلى مانشستر سيتي عام 2022؟","Which Norwegian striker joined Manchester City in 2022?","إرلينغ هالاند|Erling Haaland","مارتن أوديغارد|Martin Ødegaard","ألكسندر سورلوث|Alexander Sørloth","أولي سولشار|Ole Gunnar Solskjær"],
+["أي مهاجم بولندي انتقل من بايرن ميونخ إلى برشلونة عام 2022؟","Which Polish striker moved from Bayern Munich to Barcelona in 2022?","روبرت ليفاندوفسكي|Robert Lewandowski","أركاديوش ميليك|Arkadiusz Milik","بيوتر زيلينسكي|Piotr Zieliński","ياكوب بلاشتشيكوفسكي|Jakub Błaszczykowski"],
+["مع أي منتخب يلعب سون هيونغ مين؟","Which national team does Son Heung-min play for?","كوريا الجنوبية|South Korea","اليابان|Japan","الصين|China","أستراليا|Australia"],
+["مع أي منتخب يلعب لوكا مودريتش؟","Which national team does Luka Modrić play for?","كرواتيا|Croatia","صربيا|Serbia","سلوفينيا|Slovenia","البوسنة|Bosnia and Herzegovina"],
+["مع أي منتخب يلعب كيفن دي بروين؟","Which national team does Kevin De Bruyne play for?","بلجيكا|Belgium","هولندا|Netherlands","ألمانيا|Germany","الدنمارك|Denmark"],
+["مع أي منتخب يلعب أشرف حكيمي؟","Which national team does Achraf Hakimi play for?","المغرب|Morocco","الجزائر|Algeria","تونس|Tunisia","إسبانيا|Spain"],
+["كم مرة فاز بيليه بكأس العالم؟","How many World Cups did Pelé win?","3","2","4","5"],
+["ضد أي منتخب سجّل مارادونا هدف «يد الله» عام 1986؟","Against which team did Maradona score the 'Hand of God' goal in 1986?","إنجلترا|England","ألمانيا|Germany","البرازيل|Brazil","بلجيكا|Belgium"],
+["من اللاعب الذي نطحه زيدان في نهائي كأس العالم 2006؟","Whom did Zidane headbutt in the 2006 World Cup final?","ماركو ماتيرازي|Marco Materazzi","أندريا بيرلو|Andrea Pirlo","جيجي بوفون|Gianluigi Buffon","فابيو كانافارو|Fabio Cannavaro"],
+["من صاحب الرقم القياسي لأكثر الأهداف في نسخة واحدة من كأس العالم (13 هدفاً عام 1958)؟","Who scored the most goals in a single World Cup (13 in 1958)?","جوست فونتين|Just Fontaine","بيليه|Pelé","ميروسلاف كلوزه|Miroslav Klose","غيرد مولر|Gerd Müller"],
+["أي بلد استضاف كأس العالم الأول عام 1930 وفاز به؟","Which country hosted and won the first World Cup in 1930?","الأوروغواي|Uruguay","البرازيل|Brazil","إيطاليا|Italy","الأرجنتين|Argentina"],
+["على أي ملعب أُقيم نهائي كأس العالم 2022؟","At which stadium was the 2022 World Cup final played?","لوسيل|Lusail","البيت|Al Bayt","خليفة الدولي|Khalifa International","المدينة التعليمية|Education City"],
+["أي دولة استضافت كأس العالم 2026 مع أمريكا والمكسيك؟","Which country co-hosted the 2026 World Cup with the USA and Mexico?","كندا|Canada","البرازيل|Brazil","كولومبيا|Colombia","كوستاريكا|Costa Rica"],
+["أي نادٍ يُلقّب بـ«الشياطين الحمر»؟","Which club is nicknamed 'The Red Devils'?","مانشستر يونايتد|Manchester United","آرسنال|Arsenal","تشيلسي|Chelsea","توتنهام|Tottenham"],
+["أي نادٍ يُلقّب بـ«السيدة العجوز»؟","Which club is nicknamed 'The Old Lady' (La Vecchia Signora)?","يوفنتوس|Juventus","روما|Roma","لاتسيو|Lazio","نابولي|Napoli"],
+["أي نادٍ سعودي يُلقّب بـ«الزعيم»؟","Which Saudi club is nicknamed 'Al-Za'eem' (the Leader)?","الهلال|Al Hilal","النصر|Al Nassr","الاتحاد|Al Ittihad","الأهلي|Al Ahli"],
+["أكاديمية «لا ماسيا» الشهيرة تابعة لأي نادٍ؟","'La Masia' is the famous youth academy of which club?","برشلونة|Barcelona","ريال مدريد|Real Madrid","أتلتيكو مدريد|Atlético Madrid","إشبيلية|Sevilla"],
+["نادي بوكا جونيورز من أي بلد؟","Boca Juniors are from which country?","الأرجنتين|Argentina","الأوروغواي|Uruguay","تشيلي|Chile","كولومبيا|Colombia"],
+["أياكس أمستردام نادٍ من أي دولة؟","Ajax Amsterdam is a club from which country?","هولندا|Netherlands","بلجيكا|Belgium","ألمانيا|Germany","البرتغال|Portugal"]
+]};
+const TEXT_MODES = Object.keys(BANK_RAW);
+const BANKS = Object.fromEntries(TEXT_MODES.map(m=>[m, BANK_RAW[m].map(r=>({q:[r[0],r[1]], o:r.slice(2).map(s=>{const p=s.split("|"); return [p[0], p[1]||p[0]];})}))]));
+
+const MODE_IDS = ["name","engine","cyl","mixed",...TEXT_MODES];
+const MODE_IC = {name:"01",engine:"02",cyl:"03",mixed:"04",general:"05",football:"06"};
 const ROUND = 10, QTIME = 10000, MAX_ROUND_SCORE = 2125;
-const K = {lang:"nts-lang", stats:"nts-stats-v1", oldBest:"nts-best-v2", theme:"nts-theme", name:"nts-name"};
+const K = {pid:"nts-pid", lang:"nts-lang", stats:"nts-stats-v1", oldBest:"nts-best-v2", theme:"nts-theme", name:"nts-name"};
 
 /* ===== HELPERS ===== */
 const $ = id => document.getElementById(id);
@@ -748,6 +859,11 @@ async function submitScore(){
   if (!GLOBAL_ON || !name || S.score<=0 || S.submitState==="done" || S.submitState==="sending") return;
   S.submitState="sending"; renderSubmit();
   try{
+    let pid=load(K.pid,""); if(!pid){ pid=(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)); save(K.pid,pid); }
+    try{
+      const c = await fetchT(`${SUPABASE_URL}/rest/v1/rpc/claim_name`, 10000, {method:"POST", headers:sbHeaders(), body:JSON.stringify({p_name:name,p_pid:pid})});
+      if (c.ok && (await c.json())===false){ S.submitState="taken"; renderSubmit(); return; }
+    }catch(e){}   // function not installed or offline: fall through
     const r = await fetchT(`${SUPABASE_URL}/rest/v1/scores`, 10000, {method:"POST", headers:{...sbHeaders(), Prefer:"return=minimal"},
       body: JSON.stringify({name, mode:S.mode, score:S.score, correct:S.correct, max_streak:S.maxStreak})});
     S.submitState = r.ok ? "done" : "fail";
@@ -757,14 +873,14 @@ async function submitScore(){
 }
 function renderSubmit(){
   const box=$("r-submit"), t=L();
-  if (!GLOBAL_ON){ box.hidden=true; return; }
+  if (!GLOBAL_ON || BANKS[S.mode]){ box.hidden=true; return; }
   box.hidden=false;
   if (S.score<=0){ box.innerHTML=`<span class="status">${t.zeroScore}</span>`; return; }
   if (S.submitState==="done"){ box.innerHTML=`<span class="status ok">${t.submitted}</span>`; return; }
   if (S.submitState==="sending"){ box.innerHTML=`<span class="status">${t.submitting}</span>`; return; }
   box.innerHTML = `<b style="font-size:.9rem">${t.submitH}</b>
     <form class="line" id="submit-form"><input class="input" id="submit-name" maxlength="20" placeholder="${t.namePh}" value="${esc(S.name||"")}" required><button class="btn primary" style="flex:none;min-width:0">${t.submitBtn}</button></form>
-    ${S.submitState==="fail"?`<span class="status bad">${t.submitFail}</span>`:""}`;
+    ${S.submitState==="fail"?`<span class="status bad">${t.submitFail}</span>`:""}${S.submitState==="taken"?`<span class="status bad">${t.nameTaken}</span>`:""}`;
   $("submit-form").onsubmit = e => { e.preventDefault(); const v=$("submit-name").value.trim().slice(0,20); if(!v) return; S.name=v; save(K.name,v); $("player-name").value=v; submitScore(); };
 }
 
@@ -779,8 +895,8 @@ function buildQuestion(car,type){
 }
 function startRound(mode){
   if (mode) S.mode=mode;
-  Object.assign(S,{queue:shuffle(CARS),ptr:0,n:0,score:0,streak:0,maxStreak:0,correct:0,q:null,failed:false,submitState:""});
-  S.queue.slice(0,3).forEach(photoFor);
+  Object.assign(S,{queue:shuffle(BANKS[S.mode]||CARS),ptr:0,n:0,score:0,streak:0,maxStreak:0,correct:0,q:null,failed:false,submitState:""});
+  if(!BANKS[S.mode]) S.queue.slice(0,3).forEach(photoFor);
   updateGauges();
   show("game");
   nextQuestion(true);
@@ -792,6 +908,11 @@ async function nextQuestion(first){
   const token=++S.token;
   S.q=null; S.answered=false; S.chosen=-1; S.failed=false;
   renderGame();
+  if (BANKS[S.mode]){
+    const e=S.queue[S.ptr++]; const idx=shuffle([0,1,2,3]);
+    S.q={type:S.mode,text:true,entry:e,correct:0,options:idx};
+    renderGame(true); startTimer(token); return;
+  }
   let car=null, url=null;
   while (S.ptr < S.queue.length){
     const c = S.queue[S.ptr++];
@@ -825,6 +946,7 @@ function startTimer(token){
 function stopTimer(){ if (S.tick){ clearInterval(S.tick); S.tick=null; } }
 
 function optionLabel(type,val){
+  if (BANKS[type]) return esc(S.q.entry.o[val][S.lang==="ar"?0:1]);
   if (type==="name"){ const c=CARS.find(x=>x.id===val); return S.lang==="ar" ? `<span class="ltr">${esc(c.name)}</span><small>${esc(c.ar)}</small>` : esc(c.name); }
   if (type==="engine") return esc(engineLabel(val));
   return esc(L().cylN(val));
@@ -844,13 +966,17 @@ function renderGame(fresh){
     $("photo").innerHTML = `<div class="loader"><div class="spin"></div><span>${t.loading}</span></div>`;
     $("timer").textContent="⏱ 10"; $("timer").classList.remove("low"); $("timebar").classList.remove("low"); $("tbar").style.transform="scaleX(1)";
     $("qtype").textContent = t.modes[typeFor(S.n)][0];
-    $("question").textContent = t.q[typeFor(S.n)];
+    $("question").textContent = t.q[typeFor(S.n)]||"";
     $("options").classList.add("waiting");
     $("options").innerHTML = [1,2,3,4].map(i=>`<button class="opt" disabled><span class="k">${i}</span><span class="t">&nbsp;</span></button>`).join("");
     $("flash").textContent=""; $("flash").className="flash";
     return;
   }
   const {type,options,correct}=q;
+  if (q.text){
+    $("photo").innerHTML = `<div class="qtext"><span>${esc(q.entry.q[S.lang==="ar"?0:1])}</span></div>`;
+    $("qtype").textContent = t.modes[type][0]; $("question").textContent = "";
+  } else {
   if (fresh || !$("photo").querySelector(".fg")){
     const p=$("photo");
     p.innerHTML = `<img class="bgimg" alt="" aria-hidden="true" src="${esc(q.url)}"><img class="fg" alt="${S.lang==="ar"?"صورة السيارة":"Car photo"}" src="${esc(q.url)}">`;
@@ -858,6 +984,7 @@ function renderGame(fresh){
   }
   $("qtype").textContent = t.modes[type][0];
   $("question").textContent = t.q[type];
+  }
   $("options").classList.remove("waiting");
   $("options").innerHTML = options.map((o,i)=>{
     let cls="opt", mark="";
@@ -899,7 +1026,7 @@ function finish(){
   updateGauges();
   show("result");
   renderResult();
-  if (GLOBAL_ON && S.name && S.score>0) submitScore();
+  if (GLOBAL_ON && !BANKS[S.mode] && S.name && S.score>0) submitScore();
 }
 function shareMessage(){
   const t=L(); let msg = t.shareText(fmt(S.score), S.correct, t.modes[S.mode][0]);
@@ -973,6 +1100,4 @@ applyTheme(S.theme);
 applyLang();
 updateGauges();
 </script>
-
-</body>
-</html>
+</body></html>

@@ -1087,8 +1087,12 @@ document.querySelectorAll(".seg [data-lang]").forEach(b=>b.addEventListener("cli
   S.lang=b.dataset.lang; save(K.lang,S.lang); applyLang(); $("reset-best").textContent=L().resetBest; resetArmed=false;
 }));
 $("swatches").addEventListener("click",e=>{const b=e.target.closest(".sw[data-bg]"); if(b) applyTheme(b.dataset.bg);});
-$("swatches").addEventListener("input",e=>{ if(e.target.id==="custom-color"){ const v=e.target.value; applyThemeLive(v); } });
-$("swatches").addEventListener("change",e=>{ if(e.target.id==="custom-color") applyTheme(e.target.value); });
+const liveColor=e=>{ if(e.target.id!=="custom-color") return; applyThemeLive(e.target.value);
+  const lab=e.target.closest(".sw"); lab.setAttribute("aria-pressed","true"); lab.querySelector("i").style.background=e.target.value;
+  document.querySelectorAll("#swatches .sw[data-bg]").forEach(x=>x.setAttribute("aria-pressed","false")); };
+$("swatches").addEventListener("input",liveColor);
+$("swatches").addEventListener("change",liveColor);   // never rebuild the picker while it is open (it closed itself on every pick)
+$("swatches").addEventListener("focusout",e=>{ if(e.target.id==="custom-color") setTimeout(renderSwatches,200); });
 function applyThemeLive(v){ const keep=renderSwatches; renderSwatches=()=>{}; applyTheme(v); renderSwatches=keep; }
 $("reset-best").addEventListener("click",()=>{
   if(!resetArmed){ resetArmed=true; $("reset-best").textContent=L().resetConfirm; return; }

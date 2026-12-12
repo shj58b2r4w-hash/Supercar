@@ -523,7 +523,7 @@ const T = {
   topScore:"أعلى نقاط",topStreak:"أطول سلسلة",games:"الجولات",accuracy:"الدقة",mode:"النمط",player:"اللاعب",points:"النقاط",
   emptyBoard:"لم تُكمل أي جولة بعد. أكمل تحدياً لتظهر أرقامك هنا.",
   gEmpty:"لا توجد نتائج في هذا النمط بعد. كن أول من يسجّل!",gLoading:"جارٍ تحميل الصدارة…",gError:"تعذّر تحميل لوحة الصدارة العالمية. تحقق من الإنترنت.",
-  submitH:"سجّل نتيجتك في الصدارة العالمية",submitBtn:"إرسال",submitting:"جارٍ الإرسال…",submitted:"تم تسجيل نتيجتك في الصدارة العالمية ✓",submitFail:"تعذّر إرسال النتيجة. حاول لاحقاً.",zeroScore:"النتيجة صفر لا تُسجّل في الصدارة.",nameTaken:"هذا الاسم مستخدم من لاعب آخر. اختر اسماً مختلفاً."},
+  submitH:"سجّل نتيجتك في الصدارة العالمية",submitBtn:"إرسال",submitting:"جارٍ الإرسال…",submitted:"تم تسجيل نتيجتك في الصدارة العالمية ✓",submitFail:"تعذّر إرسال النتيجة. حاول لاحقاً.",zeroScore:"النتيجة صفر لا تُسجّل في الصدارة.",nameTaken:"هذا الاسم مأخوذ، اختر اسماً آخر."},
  en:{sub:"Guess the hypercar",score:"Score",streak:"Streak",tabPlay:"Challenges",tabBoard:"Leaderboard",
   heroH:"Can you name a supercar at first sight?",
   heroP:"Just a real photo and ten seconds per question. Answer faster to earn more points; correct answers in a row raise the bonus.",
@@ -548,7 +548,7 @@ const T = {
   topScore:"Top score",topStreak:"Longest streak",games:"Rounds",accuracy:"Accuracy",mode:"Mode",player:"Player",points:"Points",
   emptyBoard:"No finished rounds yet. Complete a challenge and your records will show up here.",
   gEmpty:"No scores in this mode yet. Be the first!",gLoading:"Loading leaderboard…",gError:"Couldn't load the world leaderboard. Check your connection.",
-  submitH:"Post your score to the world leaderboard",submitBtn:"Submit",submitting:"Submitting…",submitted:"Your score is on the world leaderboard ✓",submitFail:"Couldn't submit your score. Try again later.",zeroScore:"A zero score isn't posted.",nameTaken:"This username is already taken. Please choose a different one."}
+  submitH:"Post your score to the world leaderboard",submitBtn:"Submit",submitting:"Submitting…",submitted:"Your score is on the world leaderboard ✓",submitFail:"Couldn't submit your score. Try again later.",zeroScore:"A zero score isn't posted.",nameTaken:"This username is taken. Choose another."}
 };
 /* ===== TEXT QUESTION BANKS (facts checked against published sources; sources are never shown in the UI) ===== */
 // [question ar, question en, correct "ar|en", wrong1, wrong2, wrong3]  (answers without "|" are used in both languages)
@@ -1065,8 +1065,18 @@ $("r-share").addEventListener("click",shareResult);
 const settings=$("settings");
 let resetArmed=false;
 function openSettings(){ resetArmed=false; $("reset-best").textContent=L().resetBest; $("player-name").value=S.name||""; settings.hidden=false; $("close-settings").focus(); }
-function closeSettings(){
-  const v=$("player-name").value.trim().slice(0,20); S.name=v; save(K.name,v);
+async function nameFree(name){
+  if(!GLOBAL_ON||!name) return true;
+  let pid=load(K.pid,""); if(!pid){ pid=(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)); save(K.pid,pid); }
+  try{ const c=await fetchT(`${SUPABASE_URL}/rest/v1/rpc/claim_name`,8000,{method:"POST",headers:sbHeaders(),body:JSON.stringify({p_name:name,p_pid:pid})}); if(c.ok) return (await c.json())!==false; }catch(e){}
+  return true;
+}
+async function closeSettings(){
+  const v=$("player-name").value.trim().slice(0,20);
+  let msg=$("name-msg"); if(!msg){ msg=document.createElement("div"); msg.id="name-msg"; msg.className="status bad"; msg.style.marginTop="6px"; $("player-name").insertAdjacentElement("afterend",msg); }
+  msg.textContent="";
+  if(v && !(await nameFree(v))){ msg.textContent=L().nameTaken; return; }
+  S.name=v; save(K.name,v);
   settings.hidden=true; $("open-settings").focus();
   if (S.screen==="result") renderSubmit();
 }

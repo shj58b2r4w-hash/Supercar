@@ -1064,14 +1064,29 @@ $("r-share").addEventListener("click",shareResult);
 
 const settings=$("settings");
 let resetArmed=false;
-function openSettings(){ resetArmed=false; $("reset-best").textContent=L().resetBest; $("player-name").value=S.name||""; settings.hidden=false; $("close-settings").focus(); }
+function openSettings(){ resetArmed=false; nameTaken=false; $("close-settings").disabled=false; if($("name-msg")) $("name-msg").textContent=""; $("reset-best").textContent=L().resetBest; $("player-name").value=S.name||""; settings.hidden=false; $("close-settings").focus(); }
 async function nameFree(name){
   if(!GLOBAL_ON||!name) return true;
   let pid=load(K.pid,""); if(!pid){ pid=(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)); save(K.pid,pid); }
   try{ const c=await fetchT(`${SUPABASE_URL}/rest/v1/rpc/claim_name`,8000,{method:"POST",headers:sbHeaders(),body:JSON.stringify({p_name:name,p_pid:pid})}); if(c.ok) return (await c.json())!==false; }catch(e){}
   return true;
 }
+let nameTimer=0, nameTaken=false;
+function nameMsg(){ let m=$("name-msg"); if(!m){ m=document.createElement("div"); m.id="name-msg"; m.className="status bad"; m.style.marginTop="6px"; $("player-name").insertAdjacentElement("afterend",m); } return m; }
+function liveNameCheck(){
+  clearTimeout(nameTimer);
+  const v=$("player-name").value.trim().slice(0,20);
+  if(!v||!GLOBAL_ON){ nameTaken=false; nameMsg().textContent=""; $("close-settings").disabled=false; return; }
+  nameTimer=setTimeout(async()=>{
+    let taken=false;
+    try{ const pid=load(K.pid,"")||"x-none-pid"; const c=await fetchT(`${SUPABASE_URL}/rest/v1/rpc/name_taken`,8000,{method:"POST",headers:sbHeaders(),body:JSON.stringify({p_name:v,p_pid:pid})}); if(c.ok) taken=(await c.json())===true; }catch(e){}
+    if($("player-name").value.trim().slice(0,20)!==v) return;
+    nameTaken=taken; nameMsg().textContent=taken?L().nameTaken:""; $("close-settings").disabled=taken;
+  },450);
+}
+$("player-name").addEventListener("input",liveNameCheck);
 async function closeSettings(){
+  if(nameTaken){ nameMsg().textContent=L().nameTaken; return; }
   const v=$("player-name").value.trim().slice(0,20);
   let msg=$("name-msg"); if(!msg){ msg=document.createElement("div"); msg.id="name-msg"; msg.className="status bad"; msg.style.marginTop="6px"; $("player-name").insertAdjacentElement("afterend",msg); }
   msg.textContent="";
